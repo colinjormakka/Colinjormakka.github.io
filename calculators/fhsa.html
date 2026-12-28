@@ -130,7 +130,7 @@
 <div class="page-header">
   <p class="eyebrow">Calculator · First Home</p>
   <h1>FHSA Contribution Room Calculator</h1>
-  <p>Calculate your annual and lifetime First Home Savings Account room, including carryforward room from prior years. Updated with 2026 rules.</p>
+  <p>Calculate your annual and lifetime First Home Savings Account room, including carryforward room from prior years. Updated with 2027 rules.</p>
 </div>
 
 <div class="page-body">
@@ -148,25 +148,26 @@
             <option value="2024">2024</option>
             <option value="2025">2025</option>
             <option value="2026">2026</option>
+            <option value="2027">2027</option>
           </select>
         </div>
         <span class="hint">FHSAs became available April 1, 2023. You must be a first-time home buyer and a Canadian resident aged 18–71 to open one.</span>
       </div>
 
       <div class="field">
-        <label>Total contributed before 2026 <span style="color:var(--muted);font-weight:400;">(lifetime, excluding this year)</span></label>
+        <label>Total contributed before 2027 <span style="color:var(--muted);font-weight:400;">(lifetime, excluding this year)</span></label>
         <div class="input-wrap">
           <span class="input-prefix">$</span>
           <input type="number" id="priorContributed" class="has-prefix" value="0" min="0" max="40000" step="500" />
         </div>
-        <span class="hint">All contributions made since you opened the account, not including 2026.</span>
+        <span class="hint">All contributions made since you opened the account, not including 2027.</span>
       </div>
 
       <div class="field">
-        <label>Amount contributed in 2026 so far</label>
+        <label>Amount contributed in 2027 so far</label>
         <div class="input-wrap">
           <span class="input-prefix">$</span>
-          <input type="number" id="thisYearContributed" class="has-prefix" value="0" min="0" max="16000" step="500" />
+          <input type="number" id="thisYearContributed" class="has-prefix" value="0" min="0" max="40000" step="500" />
         </div>
       </div>
 
@@ -175,7 +176,7 @@
       </div>
 
       <div class="warning" id="overAnnual">
-        <p>⚠️ Your 2026 contributions may exceed your available 2026 room (max <strong id="maxRoomWarning">$16,000</strong> including carryforward). Verify your exact room before contributing further.</p>
+        <p>⚠️ Your 2027 contributions may exceed your available 2027 room (max <strong id="maxRoomWarning">$16,000</strong> including carryforward). Verify your exact room before contributing further.</p>
       </div>
     </div>
 
@@ -201,13 +202,13 @@
         </div>
         <div class="rule-card">
           <div class="rule-card-label">Carryforward</div>
-          <div class="rule-card-value">$8,000</div>
-          <div class="rule-card-sub">max 1 year carry</div>
+          <div class="rule-card-value">Unlimited*</div>
+          <div class="rule-card-sub">accumulates yearly</div>
         </div>
         <div class="rule-card">
           <div class="rule-card-label">Max in any year</div>
-          <div class="rule-card-value">$16,000</div>
-          <div class="rule-card-sub">current + carry</div>
+          <div class="rule-card-value">$8,000 + carry</div>
+          <div class="rule-card-sub">up to $40,000 lifetime</div>
         </div>
       </div>
 
@@ -216,11 +217,11 @@
         <li>Contributions are <strong>tax-deductible</strong> (like an RRSP) — reduces your taxable income</li>
         <li>Investment growth inside the account is <strong>completely tax-free</strong></li>
         <li>Qualifying withdrawals for a home purchase are <strong>tax-free</strong> (like a TFSA)</li>
-        <li>Unused room from the prior year carries forward — <strong>one year only</strong></li>
+        <li>Unused room <strong>carries forward and accumulates</strong> — there is no one-year limit, so you can contribute more than $8,000 in a year if you have carryforward room</li>
         <li>Must be a first-time home buyer (no ownership in the current year or prior 4 calendar years)</li>
         <li>Canadian resident, aged 18–71 with a valid SIN</li>
         <li>Account must be closed by December 31 of the year you turn 71, or 15 years after opening</li>
-        <li>If you don't buy a home, you can transfer to an RRSP/RRIF — but the transfer is taxable</li>
+        <li>If you don't buy a home, you can transfer the balance <strong>tax-free</strong> to an RRSP/RRIF without using RRSP contribution room (conditions apply)</li>
       </ul>
       <p style="font-size:12px; color:rgba(255,255,255,0.35); margin-top:8px;">Note: You can hold multiple FHSAs but your total contributions across all accounts cannot exceed the limits above.</p>
     </div>
@@ -230,24 +231,24 @@
   <div>
 
     <div class="result-hero">
-      <div class="result-hero-label">Room available in 2026</div>
+      <div class="result-hero-label">Room available in 2027</div>
       <div class="result-hero-amount" id="thisYearRoom">$8,000</div>
-      <div class="result-hero-sub" id="roomSub">including $0 carryforward from 2025</div>
+      <div class="result-hero-sub" id="roomSub">including $0 carryforward from 2026</div>
       <hr class="hd" />
       <div class="rrow">
-        <span>2026 annual limit</span>
+        <span>2027 annual limit</span>
         <span>$8,000</span>
       </div>
       <div class="rrow">
-        <span>Carryforward from 2025</span>
+        <span>Carryforward from 2026</span>
         <span class="acc" id="carryforwardDisplay">$0</span>
       </div>
       <div class="rrow">
-        <span>Contributed in 2026</span>
+        <span>Contributed in 2027</span>
         <span id="thisYearDisplay">$0</span>
       </div>
       <div class="rrow">
-        <span>Remaining room in 2026</span>
+        <span>Remaining room in 2027</span>
         <span class="acc" id="remainingThisYear">$8,000</span>
       </div>
     </div>
@@ -266,11 +267,11 @@
       <div class="card">
         <div class="card-label">Account open since</div>
         <div class="card-value" id="openSince">2023</div>
-        <div class="card-sub" id="yearsOpen">4 years open</div>
+        <div class="card-sub" id="yearsOpen">5 years open</div>
       </div>
       <div class="card">
         <div class="card-label">Room accumulated to date</div>
-        <div class="card-value" id="totalAccumulated">$32,000</div>
+        <div class="card-value" id="totalAccumulated">$40,000</div>
         <div class="card-sub">before contributions</div>
       </div>
     </div>
@@ -296,10 +297,8 @@
           <thead>
             <tr>
               <th>Year</th>
-              <th>Annual Limit</th>
-              <th>Carryforward</th>
-              <th>Max Available</th>
-              <th>Cumulative Room</th>
+              <th>Annual Amount</th>
+              <th>Cumulative Room Accrued</th>
             </tr>
           </thead>
           <tbody id="yearTableRows"></tbody>
@@ -313,7 +312,7 @@
 <script>
   const ANNUAL_LIMIT = 8000;
   const LIFETIME_LIMIT = 40000;
-  const CURRENT_YEAR = 2026;
+  const CURRENT_YEAR = 2027;
 
   const fmt = (n) => '$' + Math.round(Math.max(0,n)).toLocaleString('en-CA');
 
@@ -351,7 +350,7 @@
     // But we only know total prior contributions, not just last year's
     // Estimate last year's unused = max(0, 8000 - estimated last year contribution)
     // Simple approach: carryforward = min(priorUnused, 8000)
-    const estimatedCarryforward = Math.min(priorUnused, ANNUAL_LIMIT);
+    const estimatedCarryforward = openYear >= CURRENT_YEAR ? 0 : priorUnused;
 
     const thisYearMaxRoom = Math.min(ANNUAL_LIMIT + estimatedCarryforward, LIFETIME_LIMIT - priorContributed);
     const remainingThisYear = Math.max(0, thisYearMaxRoom - thisYearContributed);
@@ -363,13 +362,13 @@
 
     // Warnings
     document.getElementById('overLifetime').classList.toggle('show', totalContributed > LIFETIME_LIMIT);
-    document.getElementById('overAnnual').classList.toggle('show', thisYearContributed > thisYearMaxRoom && !totalContributed > LIFETIME_LIMIT);
+    document.getElementById('overAnnual').classList.toggle('show', thisYearContributed > thisYearMaxRoom && totalContributed <= LIFETIME_LIMIT);
     document.getElementById('maxRoomWarning').textContent = fmt(thisYearMaxRoom);
 
     // Hero
     document.getElementById('thisYearRoom').textContent = fmt(thisYearMaxRoom);
     document.getElementById('thisYearRoom').style.color = remainingThisYear <= 0 ? '#e74c3c' : '#E8A030';
-    document.getElementById('roomSub').textContent = `including ${fmt(estimatedCarryforward)} estimated carryforward from ${CURRENT_YEAR - 1}`;
+    document.getElementById('roomSub').textContent = `including ${fmt(estimatedCarryforward)} carryforward from ${CURRENT_YEAR - 1}`;
     document.getElementById('carryforwardDisplay').textContent = fmt(estimatedCarryforward);
     document.getElementById('thisYearDisplay').textContent = fmt(thisYearContributed);
     document.getElementById('remainingThisYear').textContent = fmt(remainingThisYear);
@@ -405,15 +404,11 @@
       const r = years[i];
       cumulative += ANNUAL_LIMIT;
       if (cumulative > LIFETIME_LIMIT) cumulative = LIFETIME_LIMIT;
-      const carry = r.year === CURRENT_YEAR ? estimatedCarryforward : 0;
-      const maxAvail = Math.min(ANNUAL_LIMIT + carry, LIFETIME_LIMIT);
 
       rows.push(`
         <tr class="${r.year === CURRENT_YEAR ? 'current' : ''}">
           <td>${r.year}${r.year === CURRENT_YEAR ? ' ★' : ''}</td>
           <td>$8,000</td>
-          <td>${carry > 0 ? fmt2(carry) : '—'}</td>
-          <td>${fmt2(maxAvail)}</td>
           <td>${fmt2(cumulative)}</td>
         </tr>
       `);
