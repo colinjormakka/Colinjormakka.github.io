@@ -141,7 +141,7 @@
       <p class="panel-title">Your FHSA Details</p>
 
       <div class="field">
-        <label>Year you opened your FHSA</label>
+        <label>What year did you open your FHSA?</label>
         <div class="select-wrap">
           <select id="openYear">
             <option value="2023" selected>2023</option>
@@ -155,20 +155,20 @@
       </div>
 
       <div class="field">
-        <label>Total contributed before 2027 <span style="color:var(--muted);font-weight:400;">(lifetime, excluding this year)</span></label>
+        <label>How much have you contributed since opening the account?</label>
         <div class="input-wrap">
           <span class="input-prefix">$</span>
-          <input type="number" id="priorContributed" class="has-prefix" value="0" min="0" max="40000" step="500" />
+          <input type="number" id="totalContributed" class="has-prefix" value="0" min="0" max="40000" step="500" />
         </div>
-        <span class="hint">All contributions made since you opened the account, not including 2027.</span>
       </div>
 
       <div class="field">
-        <label>Amount contributed in 2027 so far</label>
+        <label>How much have you contributed into the account this year and last year combined?</label>
         <div class="input-wrap">
           <span class="input-prefix">$</span>
-          <input type="number" id="thisYearContributed" class="has-prefix" value="0" min="0" max="40000" step="500" />
+          <input type="number" id="combinedContributed" class="has-prefix" value="0" min="0" max="40000" step="500" />
         </div>
+        <span class="hint">For 2027, enter your 2026 and 2027 contributions combined.</span>
       </div>
 
       <div class="warning" id="overLifetime">
@@ -176,7 +176,7 @@
       </div>
 
       <div class="warning" id="overAnnual">
-        <p>⚠️ Your 2027 contributions may exceed your available 2027 room (max <strong id="maxRoomWarning">$16,000</strong> including carryforward). Verify your exact room before contributing further.</p>
+        <p>⚠️ Your combined 2026 and 2027 contributions may exceed your available room (max <strong id="maxRoomWarning">$16,000</strong> across the two years). Verify your exact room before contributing further.</p>
       </div>
     </div>
 
@@ -231,24 +231,24 @@
   <div>
 
     <div class="result-hero">
-      <div class="result-hero-label">Room available in 2027</div>
+      <div class="result-hero-label">Amount you can invest this year (2027)</div>
       <div class="result-hero-amount" id="thisYearRoom">$16,000</div>
-      <div class="result-hero-sub" id="roomSub">including $8,000 carryforward from 2026</div>
+      <div class="result-hero-sub" id="roomSub">based on your 2026 and 2027 contributions combined</div>
       <hr class="hd" />
       <div class="rrow">
         <span>2027 annual limit</span>
         <span>$8,000</span>
       </div>
       <div class="rrow">
-        <span>Carryforward from 2026</span>
+        <span>Maximum carryforward</span>
         <span class="acc" id="carryforwardDisplay">$8,000</span>
       </div>
       <div class="rrow">
-        <span>Contributed in 2027</span>
+        <span>Contributed in 2026 + 2027</span>
         <span id="thisYearDisplay">$0</span>
       </div>
       <div class="rrow">
-        <span>Remaining room in 2027</span>
+        <span>Max remaining contributions</span>
         <span class="acc" id="remainingThisYear">$16,000</span>
       </div>
     </div>
@@ -318,62 +318,42 @@
 
   function calculate() {
     const openYear = parseInt(document.getElementById('openYear').value);
-    const priorContributed = parseFloat(document.getElementById('priorContributed').value) || 0;
-    const thisYearContributed = parseFloat(document.getElementById('thisYearContributed').value) || 0;
-    const totalContributed = priorContributed + thisYearContributed;
+    const totalContributed = Math.max(0, parseFloat(document.getElementById('totalContributed').value) || 0);
+    const combinedContributed = Math.max(0, parseFloat(document.getElementById('combinedContributed').value) || 0);
 
-    // Build year-by-year room schedule
     const years = [];
     let cumulative = 0;
-    let carryIn = 0;
-    let simulatedContributions = 0; // we don't know per-year breakdown, so we assume maximal prior years
-
     for (let y = openYear; y <= CURRENT_YEAR; y++) {
-      const maxAvail = Math.min(ANNUAL_LIMIT + carryIn, LIFETIME_LIMIT - cumulative);
-      const yearMax = Math.min(maxAvail, LIFETIME_LIMIT - cumulative);
-      cumulative += ANNUAL_LIMIT;
-      if (cumulative > LIFETIME_LIMIT) cumulative = LIFETIME_LIMIT;
-
-      years.push({ year: y, annual: ANNUAL_LIMIT, carryIn, maxAvail: yearMax, cumulative });
-      carryIn = 0; // reset; we can't know actual carryforward without per-year data
+      cumulative = Math.min(cumulative + ANNUAL_LIMIT, LIFETIME_LIMIT);
+      years.push({ year: y, annual: ANNUAL_LIMIT, cumulative });
     }
 
-    // For current year carryforward: estimate based on prior contributions
-    // Prior room (all years before 2026)
-    const yearsBeforeCurrent = years.filter(r => r.year < CURRENT_YEAR);
-    const priorRoomTotal = yearsBeforeCurrent.reduce((s, r) => s + ANNUAL_LIMIT, 0);
-    const priorRoomCapped = Math.min(priorRoomTotal, LIFETIME_LIMIT);
-
-    // Unused prior room (for carryforward calculation)
-    const priorUnused = Math.max(0, priorRoomCapped - priorContributed);
-    // Carryforward = min(prior year's annual limit unused, annual limit) = min(priorUnused, 8000)
-    // But we only know total prior contributions, not just last year's
-    // Estimate last year's unused = max(0, 8000 - estimated last year contribution)
-    // Simple approach: carryforward = min(priorUnused, 8000)
-    const estimatedCarryforward = openYear >= CURRENT_YEAR ? 0 : Math.min(priorUnused, ANNUAL_LIMIT);
-
-    const thisYearMaxRoom = Math.min(ANNUAL_LIMIT + estimatedCarryforward, LIFETIME_LIMIT - priorContributed);
-    const remainingThisYear = Math.max(0, thisYearMaxRoom - thisYearContributed);
+    const openedThisYear = openYear >= CURRENT_YEAR;
+    const twoYearMaxRoom = openedThisYear ? ANNUAL_LIMIT : ANNUAL_LIMIT * 2;
     const lifetimeRemaining = Math.max(0, LIFETIME_LIMIT - totalContributed);
+    const amountThisYear = Math.min(
+      Math.max(0, twoYearMaxRoom - combinedContributed),
+      lifetimeRemaining
+    );
     const yearsOpenCount = CURRENT_YEAR - openYear + 1;
     const yearsOfRoomLeft = Math.ceil(lifetimeRemaining / ANNUAL_LIMIT);
-    const totalAccumulated = Math.min((CURRENT_YEAR - openYear + 1) * ANNUAL_LIMIT, LIFETIME_LIMIT);
+    const totalAccumulated = Math.min(yearsOpenCount * ANNUAL_LIMIT, LIFETIME_LIMIT);
     const usedPct = Math.min(100, (totalContributed / LIFETIME_LIMIT) * 100);
 
-    // Warnings
     document.getElementById('overLifetime').classList.toggle('show', totalContributed > LIFETIME_LIMIT);
-    document.getElementById('overAnnual').classList.toggle('show', thisYearContributed > thisYearMaxRoom && totalContributed <= LIFETIME_LIMIT);
-    document.getElementById('maxRoomWarning').textContent = fmt(thisYearMaxRoom);
+    document.getElementById('overAnnual').classList.toggle('show',
+      combinedContributed > twoYearMaxRoom || combinedContributed > totalContributed);
+    document.getElementById('maxRoomWarning').textContent = fmt(twoYearMaxRoom);
 
-    // Hero
-    document.getElementById('thisYearRoom').textContent = fmt(thisYearMaxRoom);
-    document.getElementById('thisYearRoom').style.color = remainingThisYear <= 0 ? '#e74c3c' : '#E8A030';
-    document.getElementById('roomSub').textContent = `including ${fmt(estimatedCarryforward)} carryforward from ${CURRENT_YEAR - 1}`;
-    document.getElementById('carryforwardDisplay').textContent = fmt(estimatedCarryforward);
-    document.getElementById('thisYearDisplay').textContent = fmt(thisYearContributed);
-    document.getElementById('remainingThisYear').textContent = fmt(remainingThisYear);
+    document.getElementById('thisYearRoom').textContent = fmt(amountThisYear);
+    document.getElementById('thisYearRoom').style.color = amountThisYear <= 0 ? '#e74c3c' : '#E8A030';
+    document.getElementById('roomSub').textContent = openedThisYear
+      ? 'opened in 2027, so no carryforward yet'
+      : 'based on your 2026 and 2027 contributions combined';
+    document.getElementById('carryforwardDisplay').textContent = fmt(openedThisYear ? 0 : ANNUAL_LIMIT);
+    document.getElementById('thisYearDisplay').textContent = fmt(combinedContributed);
+    document.getElementById('remainingThisYear').textContent = fmt(lifetimeRemaining);
 
-    // Cards
     document.getElementById('lifetimeUsed').textContent = fmt(totalContributed);
     document.getElementById('lifetimeRemaining').textContent = fmt(lifetimeRemaining);
     document.getElementById('lifetimeRemainingYears').textContent = yearsOfRoomLeft > 0
@@ -382,17 +362,14 @@
     document.getElementById('openSince').textContent = openYear;
     document.getElementById('yearsOpen').textContent = yearsOpenCount + ' year' + (yearsOpenCount !== 1 ? 's' : '') + ' open';
     document.getElementById('totalAccumulated').textContent = fmt(totalAccumulated);
-
-    // Progress bar
     document.getElementById('progressFill').style.width = usedPct + '%';
     document.getElementById('progressUsedLabel').textContent = fmt(totalContributed) + ' used';
     document.getElementById('progressPct').textContent = usedPct.toFixed(0) + '% of $40,000';
 
-    // Table
-    buildTable(years, estimatedCarryforward, openYear);
+    buildTable(years, openYear);
   }
 
-  function buildTable(years, estimatedCarryforward, openYear) {
+  function buildTable(years, openYear) {
     const tbody = document.getElementById('yearTableRows');
     const fmt2 = (n) => '$' + Math.round(n).toLocaleString('en-CA');
 
