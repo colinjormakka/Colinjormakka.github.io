@@ -1,0 +1,44 @@
+/* Windfall modern theme — B (clean light) by default, A (dark glass) in dark mode.
+   Loaded after each page's own styles; overrides only. */
+:root{color-scheme:light dark;--radius:16px}
+body{background:#f7f8fa}
+nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hero,.page-header{background:radial-gradient(120% 160% at 85% 0%,#1d3a5f 0%,#0d1f3c 55%,#081628 100%)!important}
+.btn-primary,.nav-cta{border-radius:999px!important;box-shadow:0 6px 18px rgba(232,160,48,.35)}
+.btn-ghost{border-radius:999px!important}
+.tool-card,.panel,.card,.result-card,.chart-panel,.table-panel,.progress-panel,.year-panel,.amort-panel{
+  background:#fff;border:1px solid #e6e9ef!important;border-radius:18px!important;
+  box-shadow:0 2px 12px rgba(13,31,60,.05);transition:transform .18s ease,box-shadow .18s ease}
+.tool-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(13,31,60,.12)}
+.result-hero{border-radius:18px!important;background:radial-gradient(130% 170% at 90% 0%,#1d3a5f 0%,#0d1f3c 60%,#081628 100%)!important;box-shadow:0 10px 26px rgba(13,31,60,.22)}
+input,select{border-radius:12px!important}
+input:focus,select:focus{box-shadow:0 0 0 3px rgba(232,160,48,.28)}
+.toggle-btn{border-radius:999px!important}
+.why-feature-icon,.tool-icon{border-radius:14px!important}
+footer{background:#0d1f3c}
+
+@media (prefers-color-scheme:dark){
+  body{background:#071423;color:#eef2f8}
+  .tools-section,.why-section,.disclaimer-section{background:#071423!important}
+  .section-title,.tool-name,.why-feature-text h4{color:#f4f7fc!important}
+  .section-sub,.tool-desc,.why-feature-text p,.disclaimer-text{color:rgba(238,242,248,.62)!important}
+  .tool-card,.panel,.card,.result-card,.chart-panel,.table-panel,.progress-panel,.year-panel,.amort-panel{
+    background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.11)!important;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .tool-card:hover{box-shadow:0 14px 32px rgba(0,0,0,.5)}
+  .panel-title,.field label,.chart-title,.table-title,.progress-title,.year-panel-title,
+  .result-card-value,.card-value{color:#f4f7fc!important}
+  .panel-title{border-bottom-color:rgba(255,255,255,.12)!important}
+  .hint,.field .hint,.result-card-label,.result-card-sub,.card-label,.card-sub,th{color:rgba(238,242,248,.55)!important}
+  input,select{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.16)!important;color:#f4f7fc!important}
+  input:focus,select:focus{background:rgba(255,255,255,.1)!important}
+  .toggle-btn{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.16)!important;color:rgba(238,242,248,.65)!important}
+  .toggle-btn.active{background:#e8a030!important;border-color:#e8a030!important;color:#14100a!important}
+  td{color:#eef2f8;border-bottom-color:rgba(255,255,255,.09)!important}
+  th{border-bottom-color:rgba(255,255,255,.12)!important}
+  .blurb{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.11)}
+  .disclaimer{background:rgba(255,255,255,.05)!important}
+  .progress-track{background:rgba(255,255,255,.12)!important}
+  footer{background:#050f1d}
+}
+@media (prefers-color-scheme:dark){.disclaimer strong{color:#f4f7fc}.amort-title{color:#f4f7fc!important}}
