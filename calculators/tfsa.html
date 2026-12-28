@@ -105,6 +105,9 @@
     .disclaimer strong { color: var(--text); }
     .disclaimer a { color: var(--amber); }
 
+    input[type="range"] { width: 100%; margin-top: 10px; accent-color: var(--amber); }
+    .derived-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .derived-row strong { color: var(--navy); }
     .over-notice { display: none; background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
     .over-notice p { font-size: 12px; color: #c0392b; line-height: 1.6; }
     .over-notice.show { display: block; }
@@ -140,31 +143,48 @@
       <p class="panel-title">Your TFSA Details</p>
 
       <div class="field">
-        <label>Year you turned 18 <span style="color:var(--muted);font-weight:400;">(or became a Canadian resident, whichever is later)</span></label>
+        <label>Use year of birth or years of Canadian residency</label>
         <div class="select-wrap">
-          <select id="eligibleYear">
-            <!-- Populated by JS -->
+          <select id="basisMode">
+            <option value="residency">Residency</option>
+            <option value="birth" selected>Year of birth</option>
           </select>
         </div>
-        <span class="hint">Room accumulates from the later of: the year you turned 18, or the year you became a Canadian resident. Earliest eligible year is 2009.</span>
       </div>
 
       <div class="field">
-        <label>Total lifetime contributions to date</label>
-        <div class="input-wrap">
-          <span class="input-prefix">$</span>
-          <input type="number" id="totalContributed" class="has-prefix" value="0" min="0" step="500" />
-        </div>
-        <span class="hint">Include all contributions across all your TFSA accounts, ever.</span>
+        <label id="yearLabel">What year were you born in?</label>
+        <input type="number" id="basisYear" value="1991" min="1923" max="2027" step="1" />
+        <input type="range" id="basisYearRange" min="1923" max="2027" step="1" value="1991" />
+        <div class="derived-row"><span id="derivedLabel">Year when you turned 18</span><strong id="derivedValue">2009</strong></div>
       </div>
 
       <div class="field">
-        <label>Withdrawals made in <span id="prevYearLabel">2026</span></label>
+        <label>How much have you contributed to your TFSA in total? (maximum value $116,500)</label>
         <div class="input-wrap">
           <span class="input-prefix">$</span>
-          <input type="number" id="prevWithdrawals" class="has-prefix" value="0" min="0" step="500" />
+          <input type="number" id="totalContributed" class="has-prefix" value="0" min="0" max="116500" step="500" />
         </div>
-        <span class="hint">Amounts withdrawn last year are added back to your room on January 1 of this year.</span>
+        <input type="range" id="totalContributedRange" min="0" max="116500" step="500" value="0" />
+      </div>
+
+      <div class="field">
+        <label>How much have you withdrawn from your TFSA in total before 2027?</label>
+        <div class="input-wrap">
+          <span class="input-prefix">$</span>
+          <input type="number" id="withdrawnBefore" class="has-prefix" value="0" min="0" max="116500" step="500" />
+        </div>
+        <input type="range" id="withdrawnBeforeRange" min="0" max="116500" step="500" value="0" />
+      </div>
+
+      <div class="field">
+        <label>How much have you withdrawn from your TFSA in 2027?</label>
+        <div class="input-wrap">
+          <span class="input-prefix">$</span>
+          <input type="number" id="withdrawnCurrent" class="has-prefix" value="0" min="0" max="116500" step="500" />
+        </div>
+        <input type="range" id="withdrawnCurrentRange" min="0" max="116500" step="500" value="0" />
+        <span class="hint">Withdrawals made in 2027 are added back to your room on January 1, 2028.</span>
       </div>
 
       <div class="over-notice" id="overNotice">
@@ -199,7 +219,7 @@
     <!-- Hero Result -->
     <div class="result-hero">
       <div class="result-hero-label">Available Contribution Room</div>
-      <div class="result-hero-amount" id="availableRoom">$95,000</div>
+      <div class="result-hero-amount" id="availableRoom">$116,500</div>
       <div class="result-hero-sub" id="roomSubtext">as of January 1, 2027</div>
       <hr class="hero-divider" />
       <div class="result-row">
@@ -211,12 +231,16 @@
         <span id="usedRoom">$0</span>
       </div>
       <div class="result-row">
-        <span>2026 withdrawals re-added</span>
+        <span>Withdrawals before 2027 re-added</span>
         <span class="accent" id="withdrawalAdded">$0</span>
       </div>
       <div class="result-row">
         <span>2027 new room</span>
         <span class="accent">$7,500</span>
+      </div>
+      <div class="result-row">
+        <span>Added January 1, 2028 (2027 withdrawals)</span>
+        <span class="accent" id="withdrawalNextYear">$0</span>
       </div>
     </div>
 
@@ -287,71 +311,76 @@
 
   const fmt = (n) => '$' + Math.round(n).toLocaleString('en-CA');
 
-  // Populate eligible year dropdown
-  const select = document.getElementById('eligibleYear');
-  for (let y = 2009; y <= CURRENT_YEAR; y++) {
-    const opt = document.createElement('option');
-    opt.value = y;
-    opt.textContent = y + (y === 2009 ? ' or earlier' : '');
-    if (y === 2009) opt.selected = true;
-    select.appendChild(opt);
+  const basisMode = document.getElementById('basisMode');
+  const basisYear = document.getElementById('basisYear');
+  const moneyIds = ['totalContributed', 'withdrawnBefore', 'withdrawnCurrent'];
+
+  function syncRange(id) {
+    const input = document.getElementById(id);
+    const range = document.getElementById(id + 'Range');
+    if (range) range.value = input.value;
   }
 
-  document.getElementById('prevYearLabel').textContent = PREV_YEAR;
+  basisMode.addEventListener('change', () => {
+    const residency = basisMode.value === 'residency';
+    document.getElementById('yearLabel').textContent = residency
+      ? 'What year did you become a resident of Canada?'
+      : 'What year were you born in?';
+    document.getElementById('derivedLabel').textContent = residency
+      ? 'Years of eligibility'
+      : 'Year when you turned 18';
+    basisYear.value = residency ? 2024 : 1991;
+    moneyIds.forEach(id => { document.getElementById(id).value = 0; syncRange(id); });
+    syncRange('basisYear');
+    calculate();
+  });
+
+  ['basisYear', ...moneyIds].forEach(id => {
+    const input = document.getElementById(id);
+    const range = document.getElementById(id + 'Range');
+    input.addEventListener('input', () => { syncRange(id); calculate(); });
+    range.addEventListener('input', () => { input.value = range.value; calculate(); });
+  });
 
   function calculate() {
-    const eligibleYear = parseInt(document.getElementById('eligibleYear').value);
-    const totalContributed = parseFloat(document.getElementById('totalContributed').value) || 0;
-    const prevWithdrawals = parseFloat(document.getElementById('prevWithdrawals').value) || 0;
+    const residency = basisMode.value === 'residency';
+    let year = parseInt(basisYear.value) || (residency ? 2024 : 1991);
+    year = Math.min(2027, Math.max(1923, year));
+    const eligibleYear = residency ? Math.max(2009, year) : Math.max(2009, year + 18);
+    document.getElementById('derivedValue').textContent = residency
+      ? Math.max(0, CURRENT_YEAR - eligibleYear + 1)
+      : year + 18;
 
-    // Calculate cumulative room
-    let cumulativeRoom = 0;
-    const yearData = [];
-    for (const [year, limit] of Object.entries(LIMITS)) {
-      const y = parseInt(year);
-      cumulativeRoom += limit;
-      if (y >= eligibleYear) {
-        yearData.push({ year: y, limit, cumulative: cumulativeRoom });
-      }
-    }
+    const totalContributed = Math.min(116500, Math.max(0, parseFloat(document.getElementById('totalContributed').value) || 0));
+    const withdrawnBefore = Math.max(0, parseFloat(document.getElementById('withdrawnBefore').value) || 0);
+    const withdrawnCurrent = Math.max(0, parseFloat(document.getElementById('withdrawnCurrent').value) || 0);
 
-    const myMaxRoom = yearData.length > 0 ? yearData[yearData.length - 1].cumulative : 0;
-    // Subtract what wasn't available before eligible year
-    const missedRoom = Object.entries(LIMITS)
-      .filter(([y]) => parseInt(y) < eligibleYear)
-      .reduce((s, [, v]) => s + v, 0);
-    const myTotalRoom = myMaxRoom - missedRoom + (yearData.length > 0 ? 0 : 0);
-
-    // Actually, let's recalculate properly
     let myRoom = 0;
     const myYearData = [];
-    for (const [year, limit] of Object.entries(LIMITS)) {
-      const y = parseInt(year);
-      if (y >= eligibleYear) {
+    for (const [y, limit] of Object.entries(LIMITS)) {
+      const yr = parseInt(y);
+      if (yr >= eligibleYear) {
         myRoom += limit;
-        myYearData.push({ year: y, limit, myRoom });
+        myYearData.push({ year: yr, limit, myRoom });
       }
     }
 
-    const totalRoom = myRoom; // cumulative limit
-    const availableRoom = totalRoom - totalContributed + prevWithdrawals;
+    const totalRoom = myRoom;
+    const availableRoom = totalRoom - totalContributed + withdrawnBefore;
     const isOver = availableRoom < 0;
-
     document.getElementById('overNotice').classList.toggle('show', isOver);
+    const yearsEligible = Math.max(0, CURRENT_YEAR - eligibleYear + 1);
 
-    const yearsEligible = CURRENT_YEAR - eligibleYear + 1;
-
-    // Update hero
     document.getElementById('availableRoom').textContent = isOver
-      ? '-' + fmt(Math.abs(availableRoom)).replace('$', '') 
+      ? '-' + fmt(Math.abs(availableRoom)).replace('$', '')
       : fmt(Math.max(0, availableRoom));
     document.getElementById('availableRoom').style.color = isOver ? '#e74c3c' : '#E8A030';
     document.getElementById('totalRoom').textContent = fmt(totalRoom);
     document.getElementById('usedRoom').textContent = fmt(totalContributed);
-    document.getElementById('withdrawalAdded').textContent = fmt(prevWithdrawals);
+    document.getElementById('withdrawalAdded').textContent = fmt(withdrawnBefore);
+    document.getElementById('withdrawalNextYear').textContent = fmt(withdrawnCurrent);
 
-    // Cards
-    document.getElementById('eligibleSince').textContent = eligibleYear === 2009 ? '2009 or earlier' : eligibleYear;
+    document.getElementById('eligibleSince').textContent = eligibleYear > CURRENT_YEAR ? eligibleYear : (eligibleYear === 2009 ? '2009 or earlier' : eligibleYear);
     document.getElementById('yearsEligible').textContent = yearsEligible + ' year' + (yearsEligible !== 1 ? 's' : '') + ' of room';
     document.getElementById('cumulativeRoom').textContent = fmt(totalRoom);
     document.getElementById('contributedCard').textContent = fmt(totalContributed);
@@ -359,10 +388,7 @@
       ? ((totalContributed / totalRoom) * 100).toFixed(0) + '% of lifetime room'
       : '0% of lifetime room';
 
-    // Bar chart
     buildBarChart(myYearData);
-
-    // Table
     buildTable(myYearData, eligibleYear);
   }
 
@@ -408,10 +434,6 @@
       </tr>
     `).join('');
   }
-
-  document.querySelectorAll('input, select').forEach(el => {
-    el.addEventListener('input', calculate);
-  });
 
   calculate();
 </script>
