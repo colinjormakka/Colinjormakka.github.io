@@ -55,3 +55,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .result-cards{grid-template-columns:1fr!important}
   .tools-grid{grid-template-columns:1fr!important}
 }
+footer nav.footer-nav{position:static!important;height:auto!important;padding:0!important;background:transparent!important;border-bottom:none!important;backdrop-filter:none!important}
+.cmhc-notice p,.over-notice p,.warning p,.input-notice p,.prepay-notice p{color:#ffd9ce!important}
+.derived-row strong{color:#f4f7fc!important}
+.derived-row,.assumptions{color:rgba(238,242,248,.62)!important}
+.disclaimer p{color:rgba(238,242,248,.68)!important}
+.footer-tagline,.footer-nav-col h3{color:rgba(255,255,255,.62)!important}
+.footer-nav-col a{color:rgba(255,255,255,.72)!important}
