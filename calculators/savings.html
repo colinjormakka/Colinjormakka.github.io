@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <title>Savings Calculator — Windfall</title>
+<meta name="description" content="Estimate how an initial deposit and recurring contributions can grow with compound interest, adjusted for inflation." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -406,13 +407,20 @@ td{
   margin-top:10px;
 }
 
+.hint{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5;
+  margin-top:7px;
+}
+
 .warning{
   display:none;
   margin-top:14px;
   padding:12px;
   border-radius:10px;
   background:rgba(255,80,80,0.1);
-  color:#a94442;
+  color:#ffb4ab;
   font-size:12px;
 }
 
@@ -426,7 +434,7 @@ td{
 
   <a href="../index.html" class="nav-logo">
 
-    <svg width="28" height="28" viewBox="0 0 34 34" fill="none">
+    <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 34 34" fill="none">
       <path d="M17 28L17 9" stroke="#E8A030" stroke-width="2" stroke-linecap="round"/>
       <path d="M17 9L8 24L17 24Z" fill="rgba(232,160,48,0.7)"/>
       <path d="M17 13L26 23L17 23Z" fill="rgba(255,255,255,0.15)"/>
@@ -444,6 +452,8 @@ td{
   </a>
 
 </nav>
+
+<main>
 
 <div class="page-header">
 
@@ -470,30 +480,30 @@ td{
 
     <div class="panel">
 
-      <div class="panel-title">
+      <h2 class="panel-title">
         Savings Inputs
-      </div>
+      </h2>
 
       <div class="field">
-        <label>Initial Deposit</label>
+        <label for="initial">Initial Deposit</label>
 
         <div class="input-wrap">
           <span class="input-prefix">$</span>
-          <input id="initial" class="has-prefix" type="number" value="10000">
+          <input id="initial" class="has-prefix" type="number" value="10000" min="0" max="100000000" step="any" inputmode="decimal">
         </div>
       </div>
 
       <div class="field">
-        <label>Recurring Contribution</label>
+        <label for="contribution">Recurring Contribution</label>
 
         <div class="input-wrap">
           <span class="input-prefix">$</span>
-          <input id="contribution" class="has-prefix" type="number" value="500">
+          <input id="contribution" class="has-prefix" type="number" value="500" min="0" max="100000000" step="any" inputmode="decimal">
         </div>
       </div>
 
       <div class="field">
-        <label>Contribution Frequency</label>
+        <label for="frequency">Contribution Frequency</label>
 
         <select id="frequency">
           <option value="12">Monthly</option>
@@ -501,19 +511,20 @@ td{
           <option value="52">Weekly</option>
           <option value="1">Yearly</option>
         </select>
+        <p class="hint">Contributions are made at the end of each period.</p>
       </div>
 
       <div class="field">
-        <label>Annual Interest Rate</label>
+        <label for="rate">Annual Interest Rate</label>
 
         <div class="input-wrap">
-          <input id="rate" class="has-suffix" type="number" value="6">
+          <input id="rate" class="has-suffix" type="number" value="6" min="-99.99" max="100" step="any" inputmode="decimal">
           <span class="input-suffix">%</span>
         </div>
       </div>
 
       <div class="field">
-        <label>Compound Frequency</label>
+        <label for="compound">Compound Frequency</label>
 
         <select id="compound">
           <option value="12">Monthly</option>
@@ -525,21 +536,21 @@ td{
       </div>
 
       <div class="field">
-        <label>Years to Grow</label>
+        <label for="years">Years to Grow</label>
 
-        <input id="years" type="number" value="25">
+        <input id="years" type="number" value="25" min="0.01" max="100" step="any" inputmode="decimal">
       </div>
 
       <div class="field">
-        <label>Expected Inflation Rate</label>
+        <label for="inflation">Expected Inflation Rate</label>
 
         <div class="input-wrap">
-          <input id="inflation" class="has-suffix" type="number" value="2">
+          <input id="inflation" class="has-suffix" type="number" value="2" min="-99.99" max="100" step="any" inputmode="decimal">
           <span class="input-suffix">%</span>
         </div>
       </div>
 
-      <div class="warning" id="warning">
+      <div class="warning" id="warning" role="alert" aria-live="assertive">
         Years must be greater than zero.
       </div>
 
@@ -547,7 +558,7 @@ td{
 
     <div class="disclaimer">
 
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8892A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;">
+      <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8892A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;">
         <circle cx="12" cy="12" r="10"/>
         <line x1="12" y1="8" x2="12" y2="12"/>
         <line x1="12" y1="16" x2="12.01" y2="16"/>
@@ -585,7 +596,7 @@ td{
 
   <!-- RIGHT -->
 
-  <div>
+  <div aria-live="polite" aria-atomic="false">
 
     <div class="result-hero">
 
@@ -625,7 +636,7 @@ td{
       <div class="result-card">
 
         <div class="result-card-label">
-          Monthly Equivalent
+          Average Monthly Growth
         </div>
 
         <div class="result-card-value" id="monthlyEquivalent">
@@ -633,7 +644,7 @@ td{
         </div>
 
         <div class="result-card-sub">
-          Average monthly value growth
+          Total interest divided by months
         </div>
 
       </div>
@@ -645,7 +656,7 @@ td{
         </div>
 
         <div class="result-card-value" id="growthMultiple">
-          0×
+          —
         </div>
 
         <div class="result-card-sub">
@@ -658,19 +669,19 @@ td{
 
     <div class="chart-panel">
 
-      <div class="chart-title">
+      <h2 class="chart-title">
         Savings Growth Over Time
-      </div>
+      </h2>
 
-      <canvas id="chart"></canvas>
+      <canvas id="chart" role="img" aria-label="Line chart of projected savings balance over time. The yearly breakdown table below contains the same values."></canvas>
 
     </div>
 
     <div class="table-panel">
 
-      <div class="table-title">
+      <h2 class="table-title">
         Yearly Breakdown
-      </div>
+      </h2>
 
       <div class="table-wrap">
 
@@ -697,8 +708,9 @@ td{
 
 </div>
 
-<script>
+</main>
 
+<script>
 window.addEventListener('DOMContentLoaded', () => {
 
   const initialInput = document.getElementById('initial');
@@ -722,6 +734,11 @@ window.addEventListener('DOMContentLoaded', () => {
   const chart = document.getElementById('chart');
   const ctx = chart.getContext('2d');
 
+  const MAX_MONEY = 100000000;
+  const MAX_YEARS = 100;
+  const MAX_RATE_PERCENT = 100;
+  const EPSILON = 1e-9;
+
   function formatCurrency(value){
 
     return new Intl.NumberFormat('en-CA',{
@@ -732,121 +749,271 @@ window.addEventListener('DOMContentLoaded', () => {
 
   }
 
+  function readNumber(input){
+
+    const raw = input.value.trim();
+
+    return raw === '' ? NaN : Number(raw);
+
+  }
+
+  function clearResults(message){
+
+    warning.textContent = message;
+    warning.style.display = 'block';
+
+    futureValueEl.textContent = '—';
+    totalContributionsEl.textContent = '—';
+    interestEarnedEl.textContent = '—';
+    inflationAdjustedEl.textContent = '—';
+    monthlyEquivalentEl.textContent = '—';
+    growthMultipleEl.textContent = '—';
+    tableBody.innerHTML = '';
+    chart.setAttribute(
+      'aria-label',
+      'Savings growth chart unavailable until the highlighted inputs are corrected.'
+    );
+
+    const rect = chart.getBoundingClientRect();
+    chart.width = Math.max(1, Math.round(rect.width * 2));
+    chart.height = 320 * 2;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,chart.width,chart.height);
+
+  }
+
   function calculate(){
 
-    const initial =
-      parseFloat(initialInput.value) || 0;
+    const initial = readNumber(initialInput);
+    const contribution = readNumber(contributionInput);
+    const frequency = readNumber(freqInput);
+    const ratePercent = readNumber(rateInput);
+    const compoundFreq = readNumber(compoundInput);
+    const years = readNumber(yearsInput);
+    const inflationPercent = readNumber(inflationInput);
 
-    const contribution =
-      parseFloat(contributionInput.value) || 0;
+    const checks = [
+      {
+        input: initialInput,
+        valid: Number.isFinite(initial) && initial >= 0 && initial <= MAX_MONEY,
+        message: 'Initial deposit must be between $0 and $100,000,000.'
+      },
+      {
+        input: contributionInput,
+        valid: Number.isFinite(contribution) && contribution >= 0 && contribution <= MAX_MONEY,
+        message: 'Recurring contribution must be between $0 and $100,000,000.'
+      },
+      {
+        input: freqInput,
+        valid: [1,12,26,52].includes(frequency),
+        message: 'Choose a valid contribution frequency.'
+      },
+      {
+        input: rateInput,
+        valid: Number.isFinite(ratePercent) && ratePercent > -100 && ratePercent <= MAX_RATE_PERCENT,
+        message: 'Annual interest rate must be greater than -100% and no more than 100%.'
+      },
+      {
+        input: compoundInput,
+        valid: [1,2,4,12,365].includes(compoundFreq),
+        message: 'Choose a valid compound frequency.'
+      },
+      {
+        input: yearsInput,
+        valid: Number.isFinite(years) && years > 0 && years <= MAX_YEARS,
+        message: 'Years to grow must be greater than 0 and no more than 100.'
+      },
+      {
+        input: inflationInput,
+        valid: Number.isFinite(inflationPercent) && inflationPercent > -100 && inflationPercent <= MAX_RATE_PERCENT,
+        message: 'Expected inflation rate must be greater than -100% and no more than 100%.'
+      }
+    ];
 
-    const frequency =
-      parseFloat(freqInput.value) || 12;
+    checks.forEach(check => {
+      check.input.setAttribute('aria-invalid', check.valid ? 'false' : 'true');
+    });
 
-    const annualRate =
-      (parseFloat(rateInput.value) || 0) / 100;
+    const errors = checks.filter(check => !check.valid);
 
-    const compoundFreq =
-      parseFloat(compoundInput.value) || 12;
+    if(errors.length){
 
-    const years =
-      parseFloat(yearsInput.value) || 0;
-
-    const inflation =
-      (parseFloat(inflationInput.value) || 0) / 100;
-
-    if(years <= 0){
-
-      warning.style.display = 'block';
+      clearResults(errors.map(check => check.message).join(' '));
       return;
 
     }
 
     warning.style.display = 'none';
+    warning.textContent = '';
 
-    let balance = initial;
-    let totalContributions = initial;
+    const annualRate = ratePercent / 100;
+    const inflation = inflationPercent / 100;
 
-    const periodicRate =
-      annualRate / compoundFreq;
+    /*
+      Equivalent annual growth factor for a nominal rate compounded
+      compoundFreq times per year. Raising it to a fractional number
+      of years values money from any contribution date to any later
+      date: (1 + r/m)^(m × elapsed years).
+    */
+    const annualGrowthFactor =
+      Math.pow(1 + annualRate / compoundFreq, compoundFreq);
 
-    const totalPeriods =
-      years * compoundFreq;
+    const contributionPeriodGrowth =
+      Math.pow(annualGrowthFactor, 1 / frequency);
 
-    const contributionPerPeriod =
-      (contribution * frequency) / compoundFreq;
+    function balanceAt(time){
 
-    const yearlyData = [];
+      const contributionCount =
+        Math.floor(frequency * time + EPSILON);
 
-    for(let i = 1; i <= totalPeriods; i++){
+      let contributionsValue = 0;
 
-      balance *= (1 + periodicRate);
+      if(contribution !== 0 && contributionCount > 0){
 
-      balance += contributionPerPeriod;
+        if(Math.abs(contributionPeriodGrowth - 1) < EPSILON){
 
-      totalContributions += contributionPerPeriod;
+          contributionsValue = contribution * contributionCount;
 
-      if(i % compoundFreq === 0){
+        } else {
 
-        yearlyData.push({
-          year:i / compoundFreq,
-          balance,
-          contributions:totalContributions,
-          interest:balance - totalContributions
-        });
+          /*
+            Contributions land at the end of periods 1/frequency,
+            2/frequency, ... and each grows from its own date.
+            This is the closed form of that geometric series, so
+            even the maximum horizon needs no long loop.
+          */
+          contributionsValue =
+            contribution *
+            Math.pow(
+              annualGrowthFactor,
+              time - contributionCount / frequency
+            ) *
+            (
+              Math.pow(contributionPeriodGrowth, contributionCount) - 1
+            ) /
+            (contributionPeriodGrowth - 1);
+
+        }
 
       }
 
+      return {
+        balance:
+          initial * Math.pow(annualGrowthFactor, time) +
+          contributionsValue,
+        contributions:
+          initial + contribution * contributionCount
+      };
+
     }
 
-    const futureValue = balance;
-
-    const interestEarned =
-      futureValue - totalContributions;
-
+    const final = balanceAt(years);
+    const futureValue = final.balance;
+    const totalContributions = final.contributions;
+    const interestEarned = futureValue - totalContributions;
     const inflationAdjusted =
       futureValue / Math.pow(1 + inflation, years);
+    const averageMonthlyGrowth = interestEarned / (years * 12);
 
-    futureValueEl.textContent =
-      formatCurrency(futureValue);
+    const outputs = [
+      futureValue,
+      totalContributions,
+      interestEarned,
+      inflationAdjusted,
+      averageMonthlyGrowth
+    ];
 
-    totalContributionsEl.textContent =
-      formatCurrency(totalContributions);
+    if(!outputs.every(Number.isFinite) || futureValue > 1e15){
 
-    interestEarnedEl.textContent =
-      formatCurrency(interestEarned);
+      clearResults(
+        'Those inputs produce a result too large to display. Reduce the amount, rate, or years.'
+      );
+      return;
 
-    inflationAdjustedEl.textContent =
-      formatCurrency(inflationAdjusted);
+    }
 
-    monthlyEquivalentEl.textContent =
-      formatCurrency(futureValue / (years * 12));
+    const yearlyData = [];
+
+    for(let year = 0; year <= Math.floor(years + EPSILON); year++){
+
+      const point = balanceAt(year);
+
+      yearlyData.push({
+        year,
+        balance: point.balance,
+        contributions: point.contributions,
+        interest: point.balance - point.contributions
+      });
+
+    }
+
+    if(years - Math.floor(years) > EPSILON){
+
+      yearlyData.push({
+        year: years,
+        balance: futureValue,
+        contributions: totalContributions,
+        interest: interestEarned
+      });
+
+    }
+
+    if(!yearlyData.every(point =>
+      Number.isFinite(point.balance) &&
+      Number.isFinite(point.contributions) &&
+      Number.isFinite(point.interest) &&
+      point.balance <= 1e15
+    )){
+
+      clearResults(
+        'Those inputs produce a result too large to display. Reduce the amount, rate, or years.'
+      );
+      return;
+
+    }
+
+    futureValueEl.textContent = formatCurrency(futureValue);
+    totalContributionsEl.textContent = formatCurrency(totalContributions);
+    interestEarnedEl.textContent = formatCurrency(interestEarned);
+    inflationAdjustedEl.textContent = formatCurrency(inflationAdjusted);
+    monthlyEquivalentEl.textContent = formatCurrency(averageMonthlyGrowth);
 
     growthMultipleEl.textContent =
-      (futureValue / totalContributions).toFixed(1) + '×';
+      totalContributions > 0
+        ? (futureValue / totalContributions).toFixed(1) + '×'
+        : '—';
+
+    chart.setAttribute(
+      'aria-label',
+      'Line chart of projected savings balance over ' +
+      years + (years === 1 ? ' year' : ' years') +
+      ', ending at ' + formatCurrency(futureValue) +
+      '. The yearly breakdown table below contains the same values.'
+    );
 
     renderTable(yearlyData);
-
     drawChart(yearlyData);
+
+  }
+
+  function formatYear(year){
+
+    return Number.isInteger(year)
+      ? String(year)
+      : String(Math.round(year * 100) / 100);
 
   }
 
   function renderTable(data){
 
-    tableBody.innerHTML = '';
-
-    data.forEach(row => {
-
-      tableBody.innerHTML += `
+    tableBody.innerHTML = data.map(row => `
         <tr>
-          <td>${row.year}</td>
+          <td>${formatYear(row.year)}</td>
           <td>${formatCurrency(row.balance)}</td>
           <td>${formatCurrency(row.contributions)}</td>
           <td>${formatCurrency(row.interest)}</td>
         </tr>
-      `;
-
-    });
+      `).join('');
 
   }
 
@@ -854,22 +1021,31 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const rect = chart.getBoundingClientRect();
 
-    chart.width = rect.width * 2;
+    chart.width = Math.max(1, Math.round(rect.width * 2));
     chart.height = 320 * 2;
 
     ctx.setTransform(1,0,0,1,0,0);
-
     ctx.scale(2,2);
-
-    ctx.clearRect(0,0,chart.width,chart.height);
+    ctx.clearRect(0,0,rect.width,320);
 
     const width = rect.width;
     const height = 320;
-
     const padding = 40;
+    const maxTime = data[data.length - 1].year;
+    const maxValue = Math.max(0, ...data.map(d => d.balance));
 
-    const maxValue =
-      Math.max(...data.map(d => d.balance));
+    function pointCoordinates(point){
+
+      return {
+        x: padding +
+          ((width - padding * 2) * point.year / maxTime),
+        y: maxValue > 0
+          ? height - padding -
+            ((point.balance / maxValue) * (height - padding * 2))
+          : height - padding
+      };
+
+    }
 
     /* AREA */
 
@@ -877,14 +1053,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     data.forEach((point,index) => {
 
-      const x =
-        padding +
-        ((width - padding * 2) / (data.length - 1)) * index;
-
-      const y =
-        height -
-        padding -
-        ((point.balance / maxValue) * (height - padding * 2));
+      const {x,y} = pointCoordinates(point);
 
       if(index === 0){
 
@@ -900,29 +1069,19 @@ window.addEventListener('DOMContentLoaded', () => {
 
     ctx.lineTo(width - padding, height - padding);
     ctx.lineTo(padding, height - padding);
-
     ctx.closePath();
-
     ctx.fillStyle = 'rgba(232,160,48,0.12)';
     ctx.fill();
 
     /* LINE */
 
     ctx.beginPath();
-
     ctx.lineWidth = 3;
     ctx.strokeStyle = '#E8A030';
 
     data.forEach((point,index) => {
 
-      const x =
-        padding +
-        ((width - padding * 2) / (data.length - 1)) * index;
-
-      const y =
-        height -
-        padding -
-        ((point.balance / maxValue) * (height - padding * 2));
+      const {x,y} = pointCoordinates(point);
 
       if(index === 0){
 
@@ -951,6 +1110,7 @@ window.addEventListener('DOMContentLoaded', () => {
   ].forEach(el => {
 
     el.addEventListener('input', calculate);
+    el.addEventListener('change', calculate);
 
   });
 

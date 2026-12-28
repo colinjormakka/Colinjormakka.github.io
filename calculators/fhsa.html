@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,7 +26,7 @@
     .page-header { background: var(--navy); padding: 44px 5% 48px; }
     .eyebrow { font-size: 10px; letter-spacing: 3px; color: var(--amber); text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
     h1 { font-family: 'Fraunces', serif; font-size: clamp(26px, 4vw, 40px); font-weight: 900; color: var(--white); letter-spacing: -1px; }
-    .page-header p { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 10px; max-width: 560px; line-height: 1.65; }
+    .page-header p { font-size: 14px; color: rgba(255,255,255,0.72); margin-top: 10px; max-width: 560px; line-height: 1.65; }
 
     .page-body { padding: 36px 5%; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 360px 1fr; gap: 28px; }
     @media (max-width: 860px) { .page-body { grid-template-columns: 1fr; } }
@@ -42,7 +42,7 @@
     .input-prefix { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 600; color: var(--muted); pointer-events: none; }
     input[type="number"], select {
       width: 100%; padding: 11px 14px; font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px; font-weight: 600; color: var(--text);
+      font-size: 16px; font-weight: 600; color: var(--text);
       border: 1.5px solid var(--cream-dark); border-radius: 8px;
       background: var(--cream); transition: border-color 0.2s; appearance: none;
     }
@@ -54,17 +54,18 @@
 
     /* Results */
     .result-hero { background: var(--navy); border-radius: 12px; padding: 28px; margin-bottom: 18px; }
-    .result-hero-label { font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,0.45); text-transform: uppercase; margin-bottom: 6px; }
+    .result-hero-label { font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,0.72); text-transform: uppercase; margin-bottom: 6px; }
     .result-hero-amount { font-family: 'Fraunces', serif; font-size: clamp(32px, 4vw, 48px); font-weight: 900; color: var(--amber); letter-spacing: -1.5px; line-height: 1; }
-    .result-hero-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 6px; }
+    .result-hero-sub { font-size: 12px; color: rgba(255,255,255,0.72); margin-top: 6px; }
     hr.hd { border: none; border-top: 1px solid rgba(255,255,255,0.09); margin: 18px 0; }
     .rrow { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; }
     .rrow + .rrow { border-top: 1px solid rgba(255,255,255,0.07); }
-    .rrow span:first-child { font-size: 13px; color: rgba(255,255,255,0.5); }
+    .rrow span:first-child { font-size: 13px; color: rgba(255,255,255,0.72); }
     .rrow span:last-child { font-size: 13px; font-weight: 700; color: var(--white); }
     .rrow .acc { color: var(--amber); }
 
     .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
     .card { background: var(--white); border-radius: 12px; border: 1px solid var(--cream-dark); padding: 18px; }
     .card-label { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
     .card-value { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.5px; }
@@ -88,7 +89,7 @@
 
     /* Blurb */
     .blurb { background: var(--navy); border-radius: 12px; padding: 28px; color: rgba(255,255,255,0.8); }
-    .blurb h3 { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+    .blurb h2 { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 14px; }
     .blurb p { font-size: 13px; line-height: 1.75; margin-bottom: 12px; }
     .blurb p:last-child { margin-bottom: 0; }
     .blurb strong { color: var(--amber); }
@@ -99,7 +100,7 @@
     .rule-card { background: rgba(255,255,255,0.07); border-radius: 10px; padding: 14px; border: 1px solid rgba(255,255,255,0.1); }
     .rule-card-label { font-size: 9px; letter-spacing: 2px; color: var(--amber); text-transform: uppercase; font-weight: 700; margin-bottom: 5px; }
     .rule-card-value { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; color: var(--white); }
-    .rule-card-sub { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+    .rule-card-sub { font-size: 11px; color: rgba(255,255,255,0.72); margin-top: 3px; }
 
     .disclaimer { background: var(--cream-dark); border-radius: 10px; padding: 14px 16px; display: flex; gap: 10px; margin-bottom: 18px; }
     .disclaimer p { font-size: 11px; color: var(--muted); line-height: 1.7; }
@@ -107,7 +108,7 @@
     .disclaimer a { color: var(--amber); }
 
     .warning { display: none; background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
-    .warning p { font-size: 12px; color: #c0392b; line-height: 1.6; }
+    .warning p { font-size: 12px; color: #ffb3ab; line-height: 1.6; }
     .warning.show { display: block; }
   </style>
   <link rel="stylesheet" href="../theme.css" />
@@ -116,7 +117,7 @@
 
 <nav>
   <a href="../index.html" class="nav-logo">
-    <svg width="28" height="28" viewBox="0 0 34 34" fill="none">
+    <svg width="28" height="28" viewBox="0 0 34 34" fill="none" aria-hidden="true" focusable="false">
       <path d="M17 28L17 9" stroke="#E8A030" stroke-width="2" stroke-linecap="round"/>
       <path d="M17 9L8 24L17 24Z" fill="rgba(232,160,48,0.7)"/>
       <path d="M17 13L26 23L17 23Z" fill="rgba(255,255,255,0.15)"/>
@@ -127,6 +128,7 @@
   <a href="../index.html#calculators" class="nav-back">← All Calculators</a>
 </nav>
 
+<main>
 <div class="page-header">
   <p class="eyebrow">Calculator · First Home</p>
   <h1>FHSA Contribution Room Calculator</h1>
@@ -138,10 +140,10 @@
   <!-- LEFT -->
   <div>
     <div class="panel">
-      <p class="panel-title">Your FHSA Details</p>
+      <h2 class="panel-title">Your FHSA Details</h2>
 
       <div class="field">
-        <label>What year did you open your FHSA?</label>
+        <label for="openYear">What year did you open your FHSA?</label>
         <div class="select-wrap">
           <select id="openYear">
             <option value="2023" selected>2023</option>
@@ -154,39 +156,21 @@
         <span class="hint">FHSAs became available April 1, 2023. You must be a first-time home buyer and a Canadian resident aged 18–71 to open one.</span>
       </div>
 
-      <div class="field">
-        <label>How much have you contributed since opening the account?</label>
-        <div class="input-wrap">
-          <span class="input-prefix">$</span>
-          <input type="number" id="totalContributed" class="has-prefix" value="0" min="0" max="40000" step="500" />
-        </div>
-      </div>
+      <div id="yearInputs"></div>
+      <span class="hint">Enter what you contributed in each year, across all FHSAs you hold. Leave a year at $0 if you did not contribute. Unused room carries forward up to a maximum of $8,000, so the most you can contribute in any one year is $16,000.</span>
 
-      <div class="field">
-        <label>How much have you contributed into the account this year and last year combined?</label>
-        <div class="input-wrap">
-          <span class="input-prefix">$</span>
-          <input type="number" id="combinedContributed" class="has-prefix" value="0" min="0" max="40000" step="500" />
-        </div>
-        <span class="hint">For 2027, enter your 2026 and 2027 contributions combined.</span>
-      </div>
-
-      <div class="warning" id="overLifetime">
-        <p>⚠️ Your total contributions are approaching or exceeding the <strong>$40,000 lifetime limit</strong>. The CRA charges a <strong>1% per month penalty</strong> on excess amounts.</p>
-      </div>
-
-      <div class="warning" id="overAnnual">
-        <p>⚠️ Your combined 2026 and 2027 contributions may exceed your available room (max <strong id="maxRoomWarning">$16,000</strong> across the two years). Verify your exact room before contributing further.</p>
+      <div class="warning" id="overWarning" role="alert" aria-live="polite">
+        <p id="overWarningText"></p>
       </div>
     </div>
 
     <div class="disclaimer">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8892A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      <p><strong>Not financial advice.</strong> This calculator estimates your contribution room based on inputs. Actual room may differ — always verify with the <a href="https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/account-individuals.html" target="_blank">CRA My Account</a> and consult a financial advisor before contributing.</p>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8892A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p><strong>Not financial advice.</strong> This calculator estimates your contribution room based on inputs. Actual room may differ — always verify with the <a href="https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/account-individuals.html" target="_blank" rel="noopener noreferrer">CRA My Account</a> and consult a financial advisor before contributing.</p>
     </div>
 
     <div class="blurb">
-      <h3>What is an FHSA?</h3>
+      <h2>What is an FHSA?</h2>
       <p>The <strong>First Home Savings Account (FHSA)</strong> is a registered account launched in 2023 that combines the best features of the RRSP and TFSA for first-time homebuyers.</p>
 
       <div class="rules-grid">
@@ -223,33 +207,33 @@
         <li>Account must be closed by December 31 of the year you turn 71, or 15 years after opening</li>
         <li>If you don't buy a home, you can transfer the balance <strong>tax-free</strong> to an RRSP/RRIF without using RRSP contribution room (conditions apply)</li>
       </ul>
-      <p style="font-size:12px; color:rgba(255,255,255,0.35); margin-top:8px;">Note: You can hold multiple FHSAs but your total contributions across all accounts cannot exceed the limits above.</p>
+      <p style="font-size:12px; color:rgba(255,255,255,0.72); margin-top:8px;">Note: You can hold multiple FHSAs but your total contributions across all accounts cannot exceed the limits above.</p>
     </div>
   </div>
 
   <!-- RIGHT -->
-  <div>
+  <div aria-live="polite">
 
     <div class="result-hero">
       <div class="result-hero-label">Amount you can invest this year (2027)</div>
       <div class="result-hero-amount" id="thisYearRoom">$16,000</div>
-      <div class="result-hero-sub" id="roomSub">based on your 2026 and 2027 contributions combined</div>
+      <div class="result-hero-sub" id="roomSub">based on your contributions each year since opening</div>
       <hr class="hd" />
       <div class="rrow">
-        <span>2027 annual limit</span>
+        <span>2027 annual amount</span>
         <span>$8,000</span>
       </div>
       <div class="rrow">
-        <span>Maximum carryforward</span>
+        <span>Carryforward into 2027</span>
         <span class="acc" id="carryforwardDisplay">$8,000</span>
       </div>
       <div class="rrow">
-        <span>Contributed in 2026 + 2027</span>
+        <span>Contributed in 2027</span>
         <span id="thisYearDisplay">$0</span>
       </div>
       <div class="rrow">
         <span>Max remaining contributions</span>
-        <span class="acc" id="remainingThisYear">$16,000</span>
+        <span class="acc" id="remainingThisYear">$40,000</span>
       </div>
     </div>
 
@@ -262,7 +246,7 @@
       <div class="card">
         <div class="card-label">Lifetime room remaining</div>
         <div class="card-value" id="lifetimeRemaining">$40,000</div>
-        <div class="card-sub" id="lifetimeRemainingYears">5 years of room left</div>
+        <div class="card-sub" id="lifetimeRemainingSub">still available in future years</div>
       </div>
       <div class="card">
         <div class="card-label">Account open since</div>
@@ -270,16 +254,16 @@
         <div class="card-sub" id="yearsOpen">5 years open</div>
       </div>
       <div class="card">
-        <div class="card-label">Room accumulated to date</div>
-        <div class="card-value" id="totalAccumulated">$40,000</div>
-        <div class="card-sub">before contributions</div>
+        <div class="card-label">Carryforward into 2027</div>
+        <div class="card-value" id="carryforwardCard">$8,000</div>
+        <div class="card-sub">maximum $8,000</div>
       </div>
     </div>
 
     <!-- Lifetime Progress -->
     <div class="progress-panel">
-      <div class="progress-title">Lifetime Limit Progress</div>
-      <div class="progress-track">
+      <h2 class="progress-title">Lifetime Limit Progress</h2>
+      <div class="progress-track" role="progressbar" aria-label="Lifetime FHSA limit used" aria-valuemin="0" aria-valuemax="40000" aria-valuenow="0" id="progressTrack">
         <div class="progress-fill" id="progressFill" style="width:0%"></div>
       </div>
       <div class="progress-labels">
@@ -291,14 +275,15 @@
 
     <!-- Year by Year Table -->
     <div class="year-panel">
-      <div class="year-panel-title">Year-by-Year Breakdown ★ = current year</div>
+      <h2 class="year-panel-title">Year-by-Year Breakdown ★ = current year</h2>
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
-              <th>Year</th>
-              <th>Annual Amount</th>
-              <th>Cumulative Room Accrued</th>
+              <th scope="col">Year</th>
+              <th scope="col">Room for the year</th>
+              <th scope="col">You contributed</th>
+              <th scope="col">Carryforward to next year</th>
             </tr>
           </thead>
           <tbody id="yearTableRows"></tbody>
@@ -308,96 +293,123 @@
 
   </div>
 </div>
+</main>
 
 <script>
   const ANNUAL_LIMIT = 8000;
   const LIFETIME_LIMIT = 40000;
+  const MAX_CARRYFORWARD = 8000;
   const CURRENT_YEAR = 2027;
 
-  const fmt = (n) => '$' + Math.round(Math.max(0,n)).toLocaleString('en-CA');
+  const fmt = (n) => '$' + Math.round(Math.max(0, n)).toLocaleString('en-CA');
+  const openYearEl = document.getElementById('openYear');
+  const yearInputsEl = document.getElementById('yearInputs');
+  // Remember entered amounts so changing the open year does not wipe them.
+  const entered = {};
+
+  function buildYearInputs() {
+    const openYear = parseInt(openYearEl.value, 10);
+    yearInputsEl.innerHTML = '';
+    for (let y = openYear; y <= CURRENT_YEAR; y++) {
+      const field = document.createElement('div');
+      field.className = 'field';
+      const id = 'contrib' + y;
+      field.innerHTML =
+        '<label for="' + id + '">How much did you contribute in ' + y + '?' +
+        (y === CURRENT_YEAR ? ' (so far)' : '') + '</label>' +
+        '<div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span>' +
+        '<input type="number" id="' + id + '" class="has-prefix year-contrib" data-year="' + y +
+        '" value="' + (entered[y] != null ? entered[y] : 0) + '" min="0" step="500" inputmode="decimal" /></div>';
+      yearInputsEl.appendChild(field);
+    }
+  }
 
   function calculate() {
-    const openYear = parseInt(document.getElementById('openYear').value);
-    const totalContributed = Math.max(0, parseFloat(document.getElementById('totalContributed').value) || 0);
-    const combinedContributed = Math.max(0, parseFloat(document.getElementById('combinedContributed').value) || 0);
+    const openYear = parseInt(openYearEl.value, 10);
+    const rows = [];
+    let carryIn = 0;
+    let totalContributed = 0;
+    const overYears = [];
 
-    const years = [];
-    let cumulative = 0;
     for (let y = openYear; y <= CURRENT_YEAR; y++) {
-      cumulative = Math.min(cumulative + ANNUAL_LIMIT, LIFETIME_LIMIT);
-      years.push({ year: y, annual: ANNUAL_LIMIT, cumulative });
+      const input = document.getElementById('contrib' + y);
+      const contribution = Math.max(0, parseFloat(input && input.value) || 0);
+      entered[y] = contribution;
+      const room = ANNUAL_LIMIT + carryIn;
+      const unused = room - contribution;
+      const carryNext = Math.min(MAX_CARRYFORWARD, Math.max(0, unused));
+      if (contribution > room) overYears.push({ year: y, room: room, contribution: contribution });
+      rows.push({ year: y, room: room, contribution: contribution, carryIn: carryIn, carryNext: carryNext });
+      totalContributed += contribution;
+      carryIn = carryNext;
     }
 
-    const openedThisYear = openYear >= CURRENT_YEAR;
-    const twoYearMaxRoom = openedThisYear ? ANNUAL_LIMIT : ANNUAL_LIMIT * 2;
+    const current = rows[rows.length - 1];
     const lifetimeRemaining = Math.max(0, LIFETIME_LIMIT - totalContributed);
     const amountThisYear = Math.min(
-      Math.max(0, twoYearMaxRoom - combinedContributed),
+      Math.max(0, current.room - current.contribution),
       lifetimeRemaining
     );
     const yearsOpenCount = CURRENT_YEAR - openYear + 1;
-    const yearsOfRoomLeft = Math.ceil(lifetimeRemaining / ANNUAL_LIMIT);
-    const totalAccumulated = Math.min(yearsOpenCount * ANNUAL_LIMIT, LIFETIME_LIMIT);
     const usedPct = Math.min(100, (totalContributed / LIFETIME_LIMIT) * 100);
 
-    document.getElementById('overLifetime').classList.toggle('show', totalContributed > LIFETIME_LIMIT);
-    document.getElementById('overAnnual').classList.toggle('show',
-      combinedContributed > twoYearMaxRoom || combinedContributed > totalContributed);
-    document.getElementById('maxRoomWarning').textContent = fmt(twoYearMaxRoom);
+    const warnings = [];
+    overYears.forEach(function (o) {
+      warnings.push('your ' + o.year + ' contribution of ' + fmt(o.contribution) +
+        ' exceeds that year\'s room of ' + fmt(o.room));
+    });
+    if (totalContributed > LIFETIME_LIMIT) {
+      warnings.push('your total contributions of ' + fmt(totalContributed) +
+        ' exceed the $40,000 lifetime limit');
+    }
+    const warningEl = document.getElementById('overWarning');
+    if (warnings.length) {
+      document.getElementById('overWarningText').innerHTML =
+        '⚠️ It looks like ' + warnings.join(', and ') +
+        '. The CRA charges a <strong>1% per month penalty</strong> on excess amounts — verify your exact room before contributing further.';
+      warningEl.classList.add('show');
+    } else {
+      warningEl.classList.remove('show');
+    }
 
     document.getElementById('thisYearRoom').textContent = fmt(amountThisYear);
-    document.getElementById('thisYearRoom').style.color = amountThisYear <= 0 ? '#e74c3c' : '#E8A030';
-    document.getElementById('roomSub').textContent = openedThisYear
+    document.getElementById('thisYearRoom').style.color = amountThisYear <= 0 ? '#ff8a80' : '#E8A030';
+    document.getElementById('roomSub').textContent = openYear >= CURRENT_YEAR
       ? 'opened in 2027, so no carryforward yet'
-      : 'based on your 2026 and 2027 contributions combined';
-    document.getElementById('carryforwardDisplay').textContent = fmt(openedThisYear ? 0 : ANNUAL_LIMIT);
-    document.getElementById('thisYearDisplay').textContent = fmt(combinedContributed);
+      : 'based on your contributions each year since opening';
+    document.getElementById('carryforwardDisplay').textContent = fmt(current.carryIn);
+    document.getElementById('thisYearDisplay').textContent = fmt(current.contribution);
     document.getElementById('remainingThisYear').textContent = fmt(lifetimeRemaining);
 
     document.getElementById('lifetimeUsed').textContent = fmt(totalContributed);
     document.getElementById('lifetimeRemaining').textContent = fmt(lifetimeRemaining);
-    document.getElementById('lifetimeRemainingYears').textContent = yearsOfRoomLeft > 0
-      ? `~${yearsOfRoomLeft} year${yearsOfRoomLeft !== 1 ? 's' : ''} of room left`
+    document.getElementById('lifetimeRemainingSub').textContent = lifetimeRemaining > 0
+      ? 'still available in future years'
       : 'Lifetime limit reached';
     document.getElementById('openSince').textContent = openYear;
     document.getElementById('yearsOpen').textContent = yearsOpenCount + ' year' + (yearsOpenCount !== 1 ? 's' : '') + ' open';
-    document.getElementById('totalAccumulated').textContent = fmt(totalAccumulated);
+    document.getElementById('carryforwardCard').textContent = fmt(current.carryIn);
     document.getElementById('progressFill').style.width = usedPct + '%';
+    document.getElementById('progressTrack').setAttribute('aria-valuenow', Math.min(totalContributed, LIFETIME_LIMIT));
     document.getElementById('progressUsedLabel').textContent = fmt(totalContributed) + ' used';
     document.getElementById('progressPct').textContent = usedPct.toFixed(0) + '% of $40,000';
 
-    buildTable(years, openYear);
+    document.getElementById('yearTableRows').innerHTML = rows.map(function (r) {
+      return '<tr class="' + (r.year === CURRENT_YEAR ? 'current' : '') + '">' +
+        '<td>' + r.year + (r.year === CURRENT_YEAR ? ' ★' : '') + '</td>' +
+        '<td>' + fmt(r.room) + '</td>' +
+        '<td>' + fmt(r.contribution) + '</td>' +
+        '<td>' + fmt(r.carryNext) + '</td></tr>';
+    }).join('');
   }
 
-  function buildTable(years, openYear) {
-    const tbody = document.getElementById('yearTableRows');
-    const fmt2 = (n) => '$' + Math.round(n).toLocaleString('en-CA');
-
-    // Rebuild with better carryforward estimates
-    let cumulative = 0;
-    const rows = [];
-
-    for (let i = 0; i < years.length; i++) {
-      const r = years[i];
-      cumulative += ANNUAL_LIMIT;
-      if (cumulative > LIFETIME_LIMIT) cumulative = LIFETIME_LIMIT;
-
-      rows.push(`
-        <tr class="${r.year === CURRENT_YEAR ? 'current' : ''}">
-          <td>${r.year}${r.year === CURRENT_YEAR ? ' ★' : ''}</td>
-          <td>$8,000</td>
-          <td>${fmt2(cumulative)}</td>
-        </tr>
-      `);
-    }
-
-    tbody.innerHTML = rows.join('');
-  }
-
-  document.querySelectorAll('input, select').forEach(el => {
-    el.addEventListener('input', calculate);
+  openYearEl.addEventListener('change', function () {
+    buildYearInputs();
+    calculate();
   });
+  yearInputsEl.addEventListener('input', calculate);
 
+  buildYearInputs();
   calculate();
 </script>
 </body>

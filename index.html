@@ -521,7 +521,7 @@
       stroke-linejoin: round;
     }
 
-    .why-feature-text h4 {
+    .why-feature-text h3 {
       font-size: 14px;
       font-weight: 700;
       color: var(--white);
@@ -612,7 +612,7 @@
       gap: 48px;
     }
 
-    .footer-nav-col h5 {
+    .footer-nav-col h3 {
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -675,7 +675,7 @@
   <!-- NAV -->
   <nav>
     <a href="/" class="nav-logo">
-      <svg class="nav-logo-icon" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg aria-hidden="true" focusable="false" class="nav-logo-icon" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="17" cy="17" r="17" fill="rgba(232,160,48,0.12)"/>
         <!-- Sailboat -->
         <path d="M17 26 L17 10" stroke="#E8A030" stroke-width="1.8" stroke-linecap="round"/>
@@ -694,10 +694,11 @@
     </ul>
   </nav>
 
+  <main>
   <!-- HERO -->
   <section class="hero">
     <div class="hero-waves">
-      <svg viewBox="0 0 1440 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 1440 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,400 Q180,360 360,400 Q540,440 720,400 Q900,360 1080,400 Q1260,440 1440,400" stroke="white" stroke-width="1.5" fill="none"/>
         <path d="M0,450 Q180,410 360,450 Q540,490 720,450 Q900,410 1080,450 Q1260,490 1440,450" stroke="white" stroke-width="1" fill="none"/>
         <path d="M0,500 Q180,460 360,500 Q540,540 720,500 Q900,460 1080,500 Q1260,540 1440,500" stroke="white" stroke-width="0.7" fill="none"/>
@@ -708,7 +709,7 @@
     <div class="hero-glow-2"></div>
 
     <!-- Large sailboat silhouette -->
-    <svg class="hero-visual" viewBox="0 0 380 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" focusable="false" class="hero-visual" viewBox="0 0 380 480" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M190 460 L190 60" stroke="white" stroke-width="4" stroke-linecap="round"/>
       <path d="M190 60 L50 380 L190 380 Z" fill="white"/>
       <path d="M190 100 L320 340 L190 340 Z" fill="white" opacity="0.5"/>
@@ -724,12 +725,12 @@
       </div>
       <h1>Good winds.<br /><em>Better finances.</em></h1>
       <p class="hero-sub">
-        Free, straightforward financial calculators built specifically for Canadians. Make confident decisions about your TFSA, mortgage, taxes, and more — no jargon, no sales pitch.
+        Free, straightforward financial calculators built specifically for Canadians. Make confident decisions about your TFSA, FHSA, mortgage, and savings — no jargon, no sales pitch.
       </p>
       <div class="hero-actions">
         <a href="#calculators" class="btn-primary">
           Explore Calculators
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="#about" class="btn-ghost">How it works</a>
       </div>
@@ -737,7 +738,7 @@
 
     <div class="hero-stats">
       <div class="hero-stat-item">
-        <span class="hero-stat-number">10+</span>
+        <span class="hero-stat-number">4</span>
         <span class="hero-stat-label">Free Calculators</span>
       </div>
       <div class="hero-stat-item">
@@ -765,27 +766,27 @@
 
       <a href="calculators/tfsa.html" class="tool-card">
         <div class="tool-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
         <span class="tool-tag">Registered Account</span>
         <div class="tool-name">TFSA Optimizer</div>
-        <p class="tool-desc">Track your contribution room, model growth scenarios, and find the optimal contribution strategy for your situation.</p>
+        <p class="tool-desc">Estimate your TFSA contribution room for 2027 based on eligibility, contributions, and withdrawals.</p>
         <span class="tool-arrow">→</span>
       </a>
 
       <a href="calculators/fhsa.html" class="tool-card">
         <div class="tool-icon">
-          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </div>
         <span class="tool-tag">First Home</span>
         <div class="tool-name">FHSA Planner</div>
-        <p class="tool-desc">Project your First Home Savings Account growth, model contribution timing, and estimate your total buying power.</p>
+        <p class="tool-desc">Calculate how much FHSA room you can use this year, including the $8,000 carryforward cap.</p>
         <span class="tool-arrow">→</span>
       </a>
 
       <a href="calculators/mortgage.html" class="tool-card">
         <div class="tool-icon">
-          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </div>
         <span class="tool-tag">Mortgage</span>
         <div class="tool-name">Mortgage Payment Calculator</div>
@@ -795,11 +796,11 @@
 
       <a href="calculators/savings.html" class="tool-card">
         <div class="tool-icon">
-          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
         </div>
         <span class="tool-tag">Growth</span>
         <div class="tool-name">Savings Calculator</div>
-        <p class="tool-desc">Project how regular contributions grow over time and what it takes to reach your savings goal.</p>
+        <p class="tool-desc">Project how regular contributions grow over time with compound interest and inflation adjustment.</p>
         <span class="tool-arrow">→</span>
       </a>
 
@@ -818,38 +819,38 @@
       <div class="why-features">
         <div class="why-feature">
           <div class="why-feature-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <div class="why-feature-text">
-            <h4>Canadian-first, always</h4>
-            <p>Built with Canadian tax brackets, OSFI rules, provincial rates, and registered account limits. Not adapted from American tools.</p>
+            <h3>Canadian-first, always</h3>
+            <p>Built around Canadian registered-account limits, mortgage compounding, and CMHC insurance rules. Not adapted from American tools.</p>
           </div>
         </div>
         <div class="why-feature">
           <div class="why-feature-icon">
-            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </div>
           <div class="why-feature-text">
-            <h4>Transparent assumptions</h4>
-            <p>Every calculator shows its inputs, formulas, and assumptions clearly. No black boxes — you stay in control of the numbers.</p>
+            <h3>Transparent assumptions</h3>
+            <p>Every calculator shows its inputs and key assumptions clearly. No black boxes — you stay in control of the numbers.</p>
           </div>
         </div>
         <div class="why-feature">
           <div class="why-feature-icon">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <div class="why-feature-text">
-            <h4>No account. No cost. No catch.</h4>
-            <p>Windfall is free to use, requires no sign-up, and will never sell your data or serve you ads. Just tools that work.</p>
+            <h3>No account. No cost. No catch.</h3>
+            <p>Windfall is free to use, requires no sign-up, and runs entirely in your browser. Just tools that work.</p>
           </div>
         </div>
         <div class="why-feature">
           <div class="why-feature-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
           </div>
           <div class="why-feature-text">
-            <h4>Updated annually</h4>
-            <p>Contribution limits, tax brackets, and regulatory thresholds are reviewed and updated each year to stay accurate.</p>
+            <h3>Updated annually</h3>
+            <p>Contribution limits and regulatory thresholds are reviewed and updated each year to stay accurate.</p>
           </div>
         </div>
       </div>
@@ -857,9 +858,9 @@
   </section>
 
   <!-- DISCLAIMER -->
-  <div class="disclaimer-section">
+  <div class="disclaimer-section" id="disclaimer">
     <div class="disclaimer-inner">
-      <svg class="disclaimer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg aria-hidden="true" focusable="false" class="disclaimer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
       </svg>
       <p class="disclaimer-text">
@@ -868,12 +869,14 @@
     </div>
   </div>
 
+  </main>
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-top">
       <div class="footer-brand">
         <div class="footer-logo">
-          <svg width="26" height="26" viewBox="0 0 34 34" fill="none">
+          <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 34 34" fill="none">
             <path d="M17 30 L17 8" stroke="#E8A030" stroke-width="2" stroke-linecap="round"/>
             <path d="M17 8 L7 26 L17 26 Z" fill="rgba(232,160,48,0.7)"/>
             <path d="M17 12 L27 24 L17 24 Z" fill="rgba(255,255,255,0.15)"/>
@@ -885,33 +888,34 @@
       </div>
       <nav class="footer-nav">
         <div class="footer-nav-col">
-          <h5>Calculators</h5>
+          <h3>Calculators</h3>
           <ul>
             <li><a href="calculators/tfsa.html">TFSA Optimizer</a></li>
             <li><a href="calculators/fhsa.html">FHSA Planner</a></li>
           </ul>
         </div>
         <div class="footer-nav-col">
-          <h5>More Tools</h5>
+          <h3>More Tools</h3>
           <ul>
             <li><a href="calculators/mortgage.html">Mortgage Payment</a></li>
             <li><a href="calculators/savings.html">Savings Calculator</a></li>
           </ul>
         </div>
         <div class="footer-nav-col">
-          <h5>Site</h5>
+          <h3>Site</h3>
           <ul>
             <li><a href="#about">About</a></li>
-            <li><a href="#">Disclaimer</a></li>
+            <li><a href="#disclaimer">Disclaimer</a></li>
           </ul>
         </div>
       </nav>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2026 <span>Windfall</span>. All rights reserved.</p>
+      <p class="footer-copy">© <span id="year">2026</span> <span>Windfall</span>. All rights reserved.</p>
       <p class="footer-legal">Educational use only · Not financial advice · Canada</p>
     </div>
   </footer>
 
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
