@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TFSA Contribution Calculator — Windfall</title>
-  <meta name="description" content="Calculate your TFSA contribution room by year. Canadian-specific, updated for 2026. Includes full room history chart and plain-language explainer." />
+  <meta name="description" content="Calculate your TFSA contribution room by year. Canadian-specific, updated for 2027. Includes full room history chart and plain-language explainer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -128,7 +128,7 @@
 <div class="page-header">
   <p class="eyebrow">Calculator · Registered Accounts</p>
   <h1>TFSA Contribution Room Calculator</h1>
-  <p>Find your exact TFSA contribution room based on your birth year, residency history, contributions, and withdrawals. Updated for the 2026 limit of $7,000.</p>
+  <p>Find your exact TFSA contribution room based on your birth year, residency history, contributions, and withdrawals. Updated for the 2027 limit of $7,500.</p>
 </div>
 
 <div class="page-body">
@@ -158,7 +158,7 @@
       </div>
 
       <div class="field">
-        <label>Withdrawals made in <span id="prevYearLabel">2025</span></label>
+        <label>Withdrawals made in <span id="prevYearLabel">2026</span></label>
         <div class="input-wrap">
           <span class="input-prefix">$</span>
           <input type="number" id="prevWithdrawals" class="has-prefix" value="0" min="0" step="500" />
@@ -182,7 +182,7 @@
       <p><strong>Key rules at a glance:</strong></p>
       <ul>
         <li>Open to all Canadian residents aged 18+ with a valid SIN</li>
-        <li>Annual contribution limits set by CRA (currently <strong>$7,000/year</strong>)</li>
+        <li>Annual contribution limits set by CRA (currently <strong>$7,500/year</strong>)</li>
         <li>Unused room carries forward indefinitely — it never expires</li>
         <li>Withdrawals are tax-free and add back to your room on January 1 of the following year</li>
         <li>Investment growth (interest, dividends, capital gains) is completely tax-free</li>
@@ -199,23 +199,23 @@
     <div class="result-hero">
       <div class="result-hero-label">Available Contribution Room</div>
       <div class="result-hero-amount" id="availableRoom">$95,000</div>
-      <div class="result-hero-sub" id="roomSubtext">as of January 1, 2026</div>
+      <div class="result-hero-sub" id="roomSubtext">as of January 1, 2027</div>
       <hr class="hero-divider" />
       <div class="result-row">
         <span>Total room accumulated</span>
-        <span id="totalRoom">$109,000</span>
+        <span id="totalRoom">$116,500</span>
       </div>
       <div class="result-row">
         <span>Total contributed</span>
         <span id="usedRoom">$0</span>
       </div>
       <div class="result-row">
-        <span>2025 withdrawals re-added</span>
+        <span>2026 withdrawals re-added</span>
         <span class="accent" id="withdrawalAdded">$0</span>
       </div>
       <div class="result-row">
-        <span>2026 new room</span>
-        <span class="accent">$7,000</span>
+        <span>2027 new room</span>
+        <span class="accent">$7,500</span>
       </div>
     </div>
 
@@ -224,11 +224,11 @@
       <div class="result-card">
         <div class="result-card-label">Eligible since</div>
         <div class="result-card-value" id="eligibleSince">2009</div>
-        <div class="result-card-sub" id="yearsEligible">18 years of room</div>
+        <div class="result-card-sub" id="yearsEligible">19 years of room</div>
       </div>
       <div class="result-card">
         <div class="result-card-label">Cumulative room if maxed</div>
-        <div class="result-card-value" id="cumulativeRoom">$109,000</div>
+        <div class="result-card-value" id="cumulativeRoom">$116,500</div>
         <div class="result-card-sub">before withdrawals</div>
       </div>
       <div class="result-card">
@@ -238,8 +238,8 @@
       </div>
       <div class="result-card">
         <div class="result-card-label">Current year limit</div>
-        <div class="result-card-value">$7,000</div>
-        <div class="result-card-sub">confirmed by CRA for 2026</div>
+        <div class="result-card-value">$7,500</div>
+        <div class="result-card-sub">confirmed by CRA for 2027</div>
       </div>
     </div>
 
@@ -273,15 +273,15 @@
 </div>
 
 <script>
-  const CURRENT_YEAR = 2026;
-  const PREV_YEAR = 2025;
+  const CURRENT_YEAR = 2027;
+  const PREV_YEAR = 2026;
 
   const LIMITS = {
     2009: 5000, 2010: 5000, 2011: 5000, 2012: 5000,
     2013: 5500, 2014: 5500, 2015: 10000, 2016: 5500,
     2017: 5500, 2018: 5500, 2019: 6000, 2020: 6000,
     2021: 6000, 2022: 6000, 2023: 6500, 2024: 7000,
-    2025: 7000, 2026: 7000
+    2025: 7000, 2026: 7000, 2027: 7500
   };
 
   const fmt = (n) => '$' + Math.round(n).toLocaleString('en-CA');
