@@ -202,13 +202,13 @@
         </div>
         <div class="rule-card">
           <div class="rule-card-label">Carryforward</div>
-          <div class="rule-card-value">Accumulates</div>
-          <div class="rule-card-sub">no one-year limit</div>
+          <div class="rule-card-value">$8,000</div>
+          <div class="rule-card-sub">maximum carryforward</div>
         </div>
         <div class="rule-card">
           <div class="rule-card-label">Max in any year</div>
-          <div class="rule-card-value">$40,000</div>
-          <div class="rule-card-sub">with full carryforward</div>
+          <div class="rule-card-value">$16,000</div>
+          <div class="rule-card-sub">$8,000 new + $8,000 carry</div>
         </div>
       </div>
 
@@ -217,7 +217,7 @@
         <li>Contributions are <strong>tax-deductible</strong> (like an RRSP) — reduces your taxable income</li>
         <li>Investment growth inside the account is <strong>completely tax-free</strong></li>
         <li>Qualifying withdrawals for a home purchase are <strong>tax-free</strong> (like a TFSA)</li>
-        <li>Unused room <strong>carries forward and accumulates</strong> — there is no one-year limit, so you can contribute more than $8,000 in a year if you have carryforward room</li>
+        <li>Unused room carries forward to the next year, <strong>up to a maximum of $8,000</strong> — it does not accumulate like TFSA room, so the most you can contribute in one year is $16,000</li>
         <li>Must be a first-time home buyer (no ownership in the current year or prior 4 calendar years)</li>
         <li>Canadian resident, aged 18–71 with a valid SIN</li>
         <li>Account must be closed by December 31 of the year you turn 71, or 15 years after opening</li>
@@ -232,8 +232,8 @@
 
     <div class="result-hero">
       <div class="result-hero-label">Room available in 2027</div>
-      <div class="result-hero-amount" id="thisYearRoom">$8,000</div>
-      <div class="result-hero-sub" id="roomSub">including $0 carryforward from 2026</div>
+      <div class="result-hero-amount" id="thisYearRoom">$16,000</div>
+      <div class="result-hero-sub" id="roomSub">including $8,000 carryforward from 2026</div>
       <hr class="hd" />
       <div class="rrow">
         <span>2027 annual limit</span>
@@ -241,7 +241,7 @@
       </div>
       <div class="rrow">
         <span>Carryforward from 2026</span>
-        <span class="acc" id="carryforwardDisplay">$0</span>
+        <span class="acc" id="carryforwardDisplay">$8,000</span>
       </div>
       <div class="rrow">
         <span>Contributed in 2027</span>
@@ -249,7 +249,7 @@
       </div>
       <div class="rrow">
         <span>Remaining room in 2027</span>
-        <span class="acc" id="remainingThisYear">$8,000</span>
+        <span class="acc" id="remainingThisYear">$16,000</span>
       </div>
     </div>
 
@@ -350,7 +350,7 @@
     // But we only know total prior contributions, not just last year's
     // Estimate last year's unused = max(0, 8000 - estimated last year contribution)
     // Simple approach: carryforward = min(priorUnused, 8000)
-    const estimatedCarryforward = openYear >= CURRENT_YEAR ? 0 : priorUnused;
+    const estimatedCarryforward = openYear >= CURRENT_YEAR ? 0 : Math.min(priorUnused, ANNUAL_LIMIT);
 
     const thisYearMaxRoom = Math.min(ANNUAL_LIMIT + estimatedCarryforward, LIFETIME_LIMIT - priorContributed);
     const remainingThisYear = Math.max(0, thisYearMaxRoom - thisYearContributed);
