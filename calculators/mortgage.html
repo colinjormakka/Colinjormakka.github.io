@@ -157,19 +157,19 @@
       <p class="panel-title">Your Mortgage Details</p>
 
       <div class="field">
-        <label>Mortgage Amount <span class="hint">purchase price minus down payment</span></label>
+        <label>Purchase Price</label>
         <div class="input-wrap">
           <span class="input-prefix">$</span>
-          <input type="number" id="mortgageAmount" class="has-prefix" value="500000" min="10000" max="10000000" step="1000" />
+          <input type="number" id="purchasePrice" class="has-prefix" value="625000" min="10000" max="10000000" step="1000" />
         </div>
       </div>
 
       <div class="field">
-        <label>Down Payment <span class="hint">optional — for CMHC check</span></label>
+        <label>Down Payment</label>
         <div class="two-col">
           <div class="input-wrap">
             <span class="input-prefix">$</span>
-            <input type="number" id="downPayment" class="has-prefix" value="100000" min="0" step="1000" />
+            <input type="number" id="downPayment" class="has-prefix" value="125000" min="0" step="1000" />
           </div>
           <div class="input-wrap">
             <input type="number" id="downPercent" class="has-suffix" value="20" min="0" max="100" step="0.5" />
@@ -177,7 +177,15 @@
           </div>
         </div>
         <div class="cmhc-notice" id="cmhcNotice">
-          <p><strong>CMHC Insurance Required.</strong> Down payments under 20% require mortgage default insurance. Your premium will be added to your mortgage balance. <a href="https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-mortgage-loan-insurance-cost" target="_blank" style="color:var(--amber);">View CMHC rates →</a></p>
+          <p id="cmhcText"><strong>CMHC Insurance Required.</strong></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Mortgage Amount <span class="hint">before insurance premium</span></label>
+        <div class="input-wrap">
+          <span class="input-prefix">$</span>
+          <input type="number" id="mortgageAmount" class="has-prefix" value="500000" min="0" max="10000000" step="1000" readonly />
         </div>
       </div>
 
@@ -213,16 +221,15 @@
 
       <div class="field">
         <label>Mortgage Term</label>
-        <div class="select-wrap">
-          <select id="term">
-            <option value="1">1 Year</option>
-            <option value="2">2 Years</option>
-            <option value="3">3 Years</option>
-            <option value="4">4 Years</option>
-            <option value="5" selected>5 Years</option>
-            <option value="7">7 Years</option>
-            <option value="10">10 Years</option>
-          </select>
+        <div class="two-col">
+          <div class="input-wrap">
+            <input type="number" id="termYears" class="has-suffix" value="5" min="0" max="10" step="1" />
+            <span class="input-suffix">yr</span>
+          </div>
+          <div class="input-wrap">
+            <input type="number" id="termMonths" class="has-suffix" value="0" min="0" max="11" step="1" />
+            <span class="input-suffix">mo</span>
+          </div>
         </div>
       </div>
 
@@ -237,6 +244,28 @@
             <option value="weekly">Weekly (52×/yr)</option>
             <option value="accelweekly">Accelerated Weekly</option>
           </select>
+        </div>
+      </div>
+      <p class="panel-title" style="margin-top:26px;">Prepayments <span style="font-size:11px;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;">optional</span></p>
+
+      <div class="field">
+        <label>Anniversary Lump Sum <span class="hint">once per year</span></label>
+        <div class="input-wrap">
+          <span class="input-prefix">$</span>
+          <input type="number" id="anniversaryPayment" class="has-prefix" value="0" min="0" step="500" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Double-Up Payments <span class="hint">extra regular payments per year</span></label>
+        <input type="number" id="doubleUpCount" value="0" min="0" max="52" step="1" />
+      </div>
+
+      <div class="field">
+        <label>Annual Payment Increase</label>
+        <div class="input-wrap">
+          <input type="number" id="paymentIncrease" class="has-suffix" value="0" min="0" max="10" step="0.5" />
+          <span class="input-suffix">%</span>
         </div>
       </div>
     </div>
@@ -271,6 +300,14 @@
       <div class="result-row">
         <span class="result-row-label">Interest paid during term</span>
         <span class="result-row-value" id="interestDuringTerm">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-row-label">CMHC premium added</span>
+        <span class="result-row-value" id="cmhcPremium">$0</span>
+      </div>
+      <div class="result-row">
+        <span class="result-row-label">Interest saved by prepayments</span>
+        <span class="result-row-value accent" id="interestSaved">$0</span>
       </div>
     </div>
 
@@ -368,148 +405,189 @@
     document.getElementById('amortToggle').textContent = amortVisible ? 'Hide ▴' : 'Show ▾';
   }
 
-  // Sync down payment $ and %
-  const mortAmt = () => parseFloat(document.getElementById('mortgageAmount').value) || 0;
+  const val = (id) => parseFloat(document.getElementById(id).value) || 0;
+
+  // Purchase price / down payment sync: % is of purchase price.
+  document.getElementById('purchasePrice').addEventListener('input', function() {
+    const pct = val('downPercent');
+    document.getElementById('downPayment').value = Math.round(val('purchasePrice') * pct / 100);
+    calculate();
+  });
   document.getElementById('downPayment').addEventListener('input', function() {
-    const dp = parseFloat(this.value) || 0;
-    document.getElementById('downPercent').value = mortAmt() > 0 ? (dp / mortAmt() * 100).toFixed(1) : 0;
-    checkCMHC(); calculate();
+    const price = val('purchasePrice');
+    document.getElementById('downPercent').value = price > 0 ? (val('downPayment') / price * 100).toFixed(1) : 0;
+    calculate();
   });
   document.getElementById('downPercent').addEventListener('input', function() {
-    const pct = parseFloat(this.value) || 0;
-    document.getElementById('downPayment').value = Math.round(mortAmt() * pct / 100);
-    checkCMHC(); calculate();
-  });
-  document.getElementById('mortgageAmount').addEventListener('input', function() {
-    const pct = parseFloat(document.getElementById('downPercent').value) || 0;
-    document.getElementById('downPayment').value = Math.round(mortAmt() * pct / 100);
-    checkCMHC(); calculate();
+    document.getElementById('downPayment').value = Math.round(val('purchasePrice') * val('downPercent') / 100);
+    calculate();
   });
 
-  function checkCMHC() {
-    const pct = parseFloat(document.getElementById('downPercent').value) || 0;
-    const notice = document.getElementById('cmhcNotice');
-    notice.classList.toggle('show', pct > 0 && pct < 20);
+  function cmhcPremiumFor(price, mortgage, amortMonths) {
+    if (price <= 0 || mortgage <= 0) return { premium: 0, rate: 0, ltv: 0 };
+    const ltv = mortgage / price * 100;
+    if (ltv <= 80) return { premium: 0, rate: 0, ltv };
+    let rate;
+    if (ltv <= 85) rate = 2.80;
+    else if (ltv <= 90) rate = 3.10;
+    else if (ltv <= 95) rate = 4.00;
+    else return { premium: 0, rate: 0, ltv, ineligible: true };
+    if (amortMonths > 300) rate += 0.20;
+    return { premium: mortgage * rate / 100, rate, ltv };
   }
 
-  // Core calculation - Canadian semi-annual compounding (Interest Act)
-  function calcPayment(principal, annualRate, totalPayments, freqPerYear) {
-    const semiAnnualRate = annualRate / 2;
-    const ratePerPeriod = Math.pow(1 + semiAnnualRate, 2 / freqPerYear) - 1;
-    if (ratePerPeriod === 0) return principal / totalPayments;
-    return principal * ratePerPeriod * Math.pow(1 + ratePerPeriod, totalPayments) / (Math.pow(1 + ratePerPeriod, totalPayments) - 1);
+  function periodRate(annualRate, perYear) {
+    // Fixed: semi-annual compounding. Variable: monthly compounding (typical Canadian lender practice).
+    if (rateType === 'Variable') return Math.pow(1 + annualRate / 12, 12 / perYear) - 1;
+    return Math.pow(1 + annualRate / 2, 2 / perYear) - 1;
+  }
+
+  function monthlyPayment(principal, annualRate, totalMonths) {
+    const i = periodRate(annualRate, 12);
+    if (i === 0) return principal / totalMonths;
+    return principal * i * Math.pow(1 + i, totalMonths) / (Math.pow(1 + i, totalMonths) - 1);
   }
 
   function getFreqConfig(freq) {
     switch(freq) {
-      case 'monthly':       return { perYear: 12, label: 'per month', accel: false };
-      case 'semimonthly':   return { perYear: 24, label: 'semi-monthly', accel: false };
-      case 'biweekly':      return { perYear: 26, label: 'bi-weekly', accel: false };
-      case 'accelbiweekly': return { perYear: 26, label: 'bi-weekly (accelerated)', accel: 'biweekly' };
-      case 'weekly':        return { perYear: 52, label: 'per week', accel: false };
-      case 'accelweekly':   return { perYear: 52, label: 'weekly (accelerated)', accel: 'weekly' };
-      default:              return { perYear: 12, label: 'per month', accel: false };
+      case 'monthly':       return { perYear: 12, label: 'per month' };
+      case 'semimonthly':   return { perYear: 24, label: 'semi-monthly' };
+      case 'biweekly':      return { perYear: 26, label: 'bi-weekly' };
+      case 'accelbiweekly': return { perYear: 26, label: 'bi-weekly (accelerated)' };
+      case 'weekly':        return { perYear: 52, label: 'per week' };
+      case 'accelweekly':   return { perYear: 52, label: 'weekly (accelerated)' };
+      default:              return { perYear: 12, label: 'per month' };
     }
   }
 
-  function calculate() {
-    const principal = mortAmt();
-    const annualRate = (parseFloat(document.getElementById('interestRate').value) || 0) / 100;
-    const amortYears = parseInt(document.getElementById('amortYears').value) || 25;
-    const amortMonths = parseInt(document.getElementById('amortMonths').value) || 0;
-    const termYears = parseInt(document.getElementById('term').value) || 5;
-    const freqKey = document.getElementById('frequency').value;
-    const { perYear, label, accel } = getFreqConfig(freqKey);
-
-    const totalMonths = amortYears * 12 + amortMonths;
-    const totalPayments = Math.round(totalMonths / 12 * perYear);
-
-    // Effective annual rate for display
-    const ear = Math.pow(1 + annualRate / 2, 2) - 1;
-
-    let paymentAmt;
-    if (accel === 'biweekly') {
-      // Accelerated bi-weekly = monthly payment / 2
-      const monthlyPmt = calcPayment(principal, annualRate, totalMonths, 12);
-      paymentAmt = monthlyPmt / 2;
-    } else if (accel === 'weekly') {
-      const monthlyPmt = calcPayment(principal, annualRate, totalMonths, 12);
-      paymentAmt = monthlyPmt / 4;
-    } else {
-      paymentAmt = calcPayment(principal, annualRate, totalPayments, perYear);
+  // RBC-style conversion from the monthly payment.
+  function convertPayment(monthly, freqKey) {
+    switch(freqKey) {
+      case 'semimonthly':   return monthly / 2;
+      case 'biweekly':      return monthly * 12 / 26;
+      case 'accelbiweekly': return monthly / 2;
+      case 'weekly':        return monthly * 12 / 52;
+      case 'accelweekly':   return monthly / 4;
+      default:              return monthly;
     }
+  }
 
-    // Build yearly amortization
-    const semiAnnualRate = annualRate / 2;
-    const ratePerPeriod = Math.pow(1 + semiAnnualRate, 2 / perYear) - 1;
+  function simulate(principal, annualRate, perYear, basePayment, termMonths, prepay) {
+    const i = periodRate(annualRate, perYear);
     let balance = principal;
-    let totalInterestPaid = 0;
-    let termPayments = Math.round(termYears * perYear);
-    let balanceAtTerm = principal;
-    let interestInTerm = 0;
-    let actualPayments = 0;
-
+    let totalInterest = 0, totalPaid = 0, payments = 0;
+    let balanceAtTerm = principal, interestInTerm = 0, termCaptured = false;
     const yearlyData = [];
-    let yearlyPrincipal = 0, yearlyInterest = 0, yearlyPayment = 0;
-    let currentYear = new Date().getFullYear();
+    let yPrincipal = 0, yInterest = 0, yPayment = 0;
+    const startYear = new Date().getFullYear();
+    const termPayments = Math.round(termMonths / 12 * perYear);
 
-    for (let p = 1; balance > 0.01; p++) {
-      const interestPmt = balance * ratePerPeriod;
-      let principalPmt = Math.min(paymentAmt - interestPmt, balance);
-      if (principalPmt < 0) principalPmt = 0;
-      balance -= principalPmt;
-      totalInterestPaid += interestPmt;
-      yearlyPrincipal += principalPmt;
-      yearlyInterest += interestPmt;
-      yearlyPayment += paymentAmt;
-      actualPayments++;
+    while (balance > 0.005 && payments < perYear * 60) {
+      const yearIndex = Math.floor(payments / perYear); // 0-based mortgage year
+      const payment = basePayment * Math.pow(1 + prepay.increase, yearIndex);
+      const interest = balance * i;
+      let extra = 0;
+      if (prepay.doubleUps > 0 && (payments % perYear) < prepay.doubleUps) extra += payment;
+      if (prepay.anniversary > 0 && (payments + 1) % perYear === 0) extra += prepay.anniversary;
 
-      if (p === termPayments) {
-        balanceAtTerm = balance;
-        interestInTerm = yearlyInterest + (p > perYear ? yearlyData.reduce((s,r) => s + r.interest, 0) : 0);
+      const due = balance + interest;
+      const actual = Math.min(payment + extra, due);
+      const principalPaid = actual - interest;
+      balance -= principalPaid;
+      totalInterest += interest;
+      totalPaid += actual;
+      payments++;
+      yPrincipal += principalPaid; yInterest += interest; yPayment += actual;
+
+      if (!termCaptured && payments >= termPayments) {
+        balanceAtTerm = Math.max(0, balance);
+        interestInTerm = totalInterest;
+        termCaptured = true;
       }
-
-      const periodYear = Math.ceil(p / perYear);
-      if (p % perYear === 0 || balance <= 0.01) {
+      if (payments % perYear === 0 || balance <= 0.005) {
         yearlyData.push({
-          year: currentYear + periodYear - 1,
-          payment: yearlyPayment,
-          principal: yearlyPrincipal,
-          interest: yearlyInterest,
-          balance: Math.max(0, balance),
-          isTerm: periodYear === termYears
+          year: startYear + Math.ceil(payments / perYear) - 1,
+          payment: yPayment, principal: yPrincipal, interest: yInterest,
+          balance: Math.max(0, balance)
         });
-        yearlyPrincipal = 0; yearlyInterest = 0; yearlyPayment = 0;
+        yPrincipal = 0; yInterest = 0; yPayment = 0;
       }
     }
+    if (!termCaptured) { balanceAtTerm = 0; interestInTerm = totalInterest; }
+    return { totalInterest, totalPaid, payments, balanceAtTerm, interestInTerm, yearlyData };
+  }
 
-    // Calculate interest during term from yearly data
-    interestInTerm = yearlyData.slice(0, termYears).reduce((s, r) => s + r.interest, 0);
-    balanceAtTerm = termYears <= yearlyData.length ? yearlyData[termYears - 1].balance : 0;
+  function calculate() {
+    const price = Math.max(0, val('purchasePrice'));
+    const down = Math.min(price, Math.max(0, val('downPayment')));
+    const mortgage = Math.max(0, price - down);
+    document.getElementById('mortgageAmount').value = Math.round(mortgage);
 
-    const totalPaid = paymentAmt * actualPayments;
-    const payoffMonths = Math.round(actualPayments / perYear * 12);
+    const annualRate = Math.max(0, val('interestRate')) / 100;
+    const amortMonths = Math.max(1, (parseInt(document.getElementById('amortYears').value) || 0) * 12 + (parseInt(document.getElementById('amortMonths').value) || 0));
+    const termMonths = Math.max(0, (parseInt(document.getElementById('termYears').value) || 0) * 12 + (parseInt(document.getElementById('termMonths').value) || 0));
+    const freqKey = document.getElementById('frequency').value;
+    const { perYear, label } = getFreqConfig(freqKey);
+
+    const cmhc = cmhcPremiumFor(price, mortgage, amortMonths);
+    const principal = mortgage + cmhc.premium;
+
+    const notice = document.getElementById('cmhcNotice');
+    if (cmhc.ineligible) {
+      notice.classList.add('show');
+      document.getElementById('cmhcText').innerHTML = '<strong>Down payment below 5%.</strong> Mortgage default insurance is generally unavailable above 95% loan-to-value, so no premium is included. Increase the down payment to at least 5%.';
+    } else if (cmhc.premium > 0) {
+      notice.classList.add('show');
+      document.getElementById('cmhcText').innerHTML = `<strong>CMHC Insurance Required.</strong> At ${cmhc.ltv.toFixed(1)}% loan-to-value the estimated premium is ${cmhc.rate.toFixed(2)}% (${fmt(cmhc.premium)}), added to your mortgage balance. Provincial tax on the premium, where applicable, is payable in cash at closing and is not included.`;
+    } else {
+      notice.classList.remove('show');
+    }
+
+    const monthly = monthlyPayment(principal, annualRate, amortMonths);
+    const paymentAmt = convertPayment(monthly, freqKey);
+    const prepay = {
+      anniversary: Math.max(0, val('anniversaryPayment')),
+      doubleUps: Math.min(perYear, Math.max(0, parseInt(document.getElementById('doubleUpCount').value) || 0)),
+      increase: Math.min(10, Math.max(0, val('paymentIncrease'))) / 100
+    };
+    const hasPrepay = prepay.anniversary > 0 || prepay.doubleUps > 0 || prepay.increase > 0;
+
+    const result = simulate(principal, annualRate, perYear, paymentAmt, termMonths, prepay);
+    const baseline = hasPrepay
+      ? simulate(principal, annualRate, perYear, paymentAmt, termMonths, { anniversary: 0, doubleUps: 0, increase: 0 })
+      : result;
+    const interestSaved = Math.max(0, baseline.totalInterest - result.totalInterest);
+
+    const ear = rateType === 'Variable'
+      ? Math.pow(1 + annualRate / 12, 12) - 1
+      : Math.pow(1 + annualRate / 2, 2) - 1;
+    const payoffMonths = Math.round(result.payments / perYear * 12);
     const payoffDate = new Date(new Date().getFullYear(), new Date().getMonth() + payoffMonths);
     const payoffStr = payoffDate.toLocaleDateString('en-CA', { month: 'short', year: 'numeric' });
+    const amortYears = Math.floor(amortMonths / 12), amortRem = amortMonths % 12;
+    const termYearIndex = Math.ceil(termMonths / 12);
 
-    // Update UI
     document.getElementById('paymentAmount').textContent = fmtDec(paymentAmt);
     document.getElementById('paymentFreqLabel').textContent = label;
     document.getElementById('paymentsPerYear').textContent = perYear;
     document.getElementById('annualTotal').textContent = fmt(paymentAmt * perYear);
-    document.getElementById('balanceAtTerm').textContent = fmt(balanceAtTerm);
-    document.getElementById('interestDuringTerm').textContent = fmt(interestInTerm);
-    document.getElementById('totalPaid').textContent = fmt(totalPaid);
-    document.getElementById('totalInterest').textContent = fmt(totalInterestPaid);
-    document.getElementById('interestPct').textContent = ((totalInterestPaid / principal) * 100).toFixed(0) + '% of mortgage';
+    document.getElementById('balanceAtTerm').textContent = fmt(result.balanceAtTerm);
+    document.getElementById('interestDuringTerm').textContent = fmt(result.interestInTerm);
+    document.getElementById('cmhcPremium').textContent = fmt(cmhc.premium);
+    document.getElementById('interestSaved').textContent = fmt(interestSaved);
+    document.getElementById('totalPaid').textContent = fmt(result.totalPaid);
+    document.getElementById('totalInterest').textContent = fmt(result.totalInterest);
+    document.getElementById('interestPct').textContent = principal > 0
+      ? ((result.totalInterest / principal) * 100).toFixed(0) + '% of mortgage' : '—';
     document.getElementById('effectiveRate').textContent = (ear * 100).toFixed(3) + '%';
     document.getElementById('payoffDate').textContent = payoffStr;
-    document.getElementById('amortSummary').textContent = amortYears + 'yr' + (amortMonths > 0 ? ' ' + amortMonths + 'mo' : '') + ' amortization';
+    document.getElementById('amortSummary').textContent =
+      (hasPrepay ? 'with prepayments · ' : '') + amortYears + 'yr' + (amortRem > 0 ? ' ' + amortRem + 'mo' : '') + ' amortization';
     document.getElementById('legendPrincipal').textContent = fmt(principal);
-    document.getElementById('legendInterest').textContent = fmt(totalInterestPaid);
+    document.getElementById('legendInterest').textContent = fmt(result.totalInterest);
 
-    drawPie(principal, totalInterestPaid);
-    buildAmortTable(yearlyData, termYears);
+    drawPie(principal, result.totalInterest);
+    buildAmortTable(result.yearlyData, termYearIndex);
   }
 
   function drawPie(principal, interest) {
@@ -571,7 +649,6 @@
   });
 
   // Init
-  checkCMHC();
   calculate();
 </script>
 </body>
