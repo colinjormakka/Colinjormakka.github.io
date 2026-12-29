@@ -114,3 +114,8 @@ th{color:rgba(238,242,248,.72)!important}
   .footer-nav-col{min-width:118px}
   .result-hero-amount{font-size:clamp(30px,10vw,44px)!important}
 }
+@media (max-width:768px){
+  .hero-glow,.hero-glow-2,.why-section::before{display:none!important}
+  .hero-badge-dot{animation:none!important;width:6px!important;height:6px!important;flex:0 0 6px}
+  .hero-content,.hero-badge,.hero h1,.hero-sub,.hero-actions{animation:none!important;opacity:1!important;transform:none!important}
+}
