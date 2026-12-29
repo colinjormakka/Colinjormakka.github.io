@@ -82,8 +82,8 @@
     .year-panel { background: var(--white); border-radius: 12px; border: 1px solid var(--cream-dark); padding: 24px; margin-bottom: 18px; }
     .year-panel-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th { text-align: left; padding: 8px 10px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--cream-dark); }
-    td { padding: 9px 10px; border-bottom: 1px solid var(--cream-dark); }
+    th { text-align: left; padding: 8px 10px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: rgba(238,242,248,0.65); border-bottom: 1px solid var(--cream-dark); }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--cream-dark); color: rgba(238,242,248,0.92); }
     tr:last-child td { border-bottom: none; }
     tr.current td { background: var(--amber-dim); font-weight: 700; }
 
@@ -329,12 +329,15 @@
     const rows = [];
     let carryIn = 0;
     let totalContributed = 0;
+    let hasNegative = false;
     const overYears = [];
 
     for (let y = openYear; y <= CURRENT_YEAR; y++) {
       const input = document.getElementById('contrib' + y);
-      const contribution = Math.max(0, parseFloat(input && input.value) || 0);
-      entered[y] = contribution;
+      const rawContribution = parseFloat(input && input.value) || 0;
+      if (rawContribution < 0) hasNegative = true;
+      const contribution = Math.max(0, rawContribution);
+      entered[y] = input ? input.value : contribution;
       const room = ANNUAL_LIMIT + carryIn;
       const unused = room - contribution;
       const carryNext = Math.min(MAX_CARRYFORWARD, Math.max(0, unused));
@@ -354,6 +357,9 @@
     const usedPct = Math.min(100, (totalContributed / LIFETIME_LIMIT) * 100);
 
     const warnings = [];
+    if (hasNegative) {
+      warnings.push('amounts cannot be negative — negative values are treated as $0');
+    }
     overYears.forEach(function (o) {
       warnings.push('your ' + o.year + ' contribution of ' + fmt(o.contribution) +
         ' exceeds that year\'s room of ' + fmt(o.room));
@@ -365,8 +371,10 @@
     const warningEl = document.getElementById('overWarning');
     if (warnings.length) {
       document.getElementById('overWarningText').innerHTML =
-        '⚠️ It looks like ' + warnings.join(', and ') +
-        '. The CRA charges a <strong>1% per month penalty</strong> on excess amounts — verify your exact room before contributing further.';
+        '⚠️ It looks like ' + warnings.join(', and ') + '.' +
+        (overYears.length || totalContributed > LIFETIME_LIMIT
+          ? ' The CRA charges a <strong>1% per month penalty</strong> on excess amounts — verify your exact room before contributing further.'
+          : '');
       warningEl.classList.add('show');
     } else {
       warningEl.classList.remove('show');

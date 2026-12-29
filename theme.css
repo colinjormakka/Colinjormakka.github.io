@@ -62,3 +62,55 @@ footer nav.footer-nav{position:static!important;height:auto!important;padding:0!
 .disclaimer p{color:rgba(238,242,248,.68)!important}
 .footer-tagline,.footer-nav-col h3{color:rgba(255,255,255,.62)!important}
 .footer-nav-col a{color:rgba(255,255,255,.72)!important}
+
+/* Bug fixes: mobile hero, contrast, tap targets, wrapping */
+body>nav{background:rgba(8,22,40,.98)!important}
+.nav-links a,.nav-back{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.nav-logo{min-height:44px}
+.footer-nav-col a{display:inline-flex;align-items:center;min-height:44px}
+.footer-nav{flex-wrap:wrap}
+.footer-nav-col{min-width:130px}
+.disclaimer-text strong{color:#f4f7fc!important}
+td{color:#eef2f8!important}
+td *{color:inherit}
+th{color:rgba(238,242,248,.72)!important}
+.result-row{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.result-row span:first-child,.result-row-label{color:rgba(255,255,255,.78)!important}
+.result-row span:last-child,.result-row-value{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+.warning a,.over-notice a,.cmhc-notice a{color:#ffd28a!important;text-decoration:underline}
+.result-hero-amount,.hero h1{overflow-wrap:break-word}
+.result-hero-amount{max-width:100%}
+.hero{overflow:hidden}
+.hero-content,.hero-stats{position:relative;z-index:2}
+.hero-glow,.hero-glow-2,.hero-waves,.hero-visual{z-index:0}
+.why-grid{position:relative;z-index:1}
+#about,#calculators{scroll-margin-top:76px}
+@media (max-height:720px){
+  .hero{padding-bottom:150px}
+}
+@media (max-width:768px){
+  body>nav{padding:0 16px!important;gap:8px}
+  .nav-logo-text{font-size:19px!important}
+  .nav-logo-icon{width:30px!important;height:30px!important}
+  .nav-links{gap:6px!important}
+  .nav-links a{font-size:13px;padding:0 7px;color:rgba(255,255,255,.82)!important}
+  .hero{flex-direction:column;align-items:stretch;justify-content:center;min-height:auto;padding:104px 20px 0!important}
+  .hero-glow{width:320px!important;height:320px!important;top:-140px!important;right:-140px!important;opacity:.55}
+  .hero-glow-2{width:280px!important;height:280px!important;bottom:-120px!important;left:-140px!important;opacity:.6}
+  .hero-visual{display:none!important}
+  .hero h1{font-size:clamp(38px,11vw,52px)!important}
+  .hero-sub{font-size:16px!important}
+  .hero-actions .btn-primary,.hero-actions .btn-ghost{min-height:48px}
+  .hero-stats{position:static!important;margin:40px -20px 0;padding:18px 20px!important;gap:18px 28px!important;flex-wrap:wrap}
+  .why-section{padding:64px 20px!important}
+  .why-section::before{width:300px!important;height:300px!important;opacity:.6}
+  .tools-section{padding:64px 20px!important}
+  footer{padding-left:20px!important;padding-right:20px!important}
+  .footer-nav{gap:8px 28px!important}
+}
+@media (max-width:400px){
+  .nav-logo-text{font-size:17px!important}
+  .nav-links a{font-size:12px;padding:0 5px}
+  .footer-nav-col{min-width:118px}
+  .result-hero-amount{font-size:clamp(30px,10vw,44px)!important}
+}

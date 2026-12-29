@@ -784,7 +784,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
   function calculate(){
 
-    const initial = readNumber(initialInput);
+    // An empty initial deposit simply means starting from $0.
+    const initial = initialInput.value.trim() === '' ? 0 : readNumber(initialInput);
     const contribution = readNumber(contributionInput);
     const frequency = readNumber(freqInput);
     const ratePercent = readNumber(rateInput);
@@ -1031,18 +1032,22 @@ window.addEventListener('DOMContentLoaded', () => {
     const width = rect.width;
     const height = 320;
     const padding = 40;
+    const leftPad = 62;
+    const bottomPad = 44;
+    const topPad = 14;
+    const rightPad = 14;
     const maxTime = data[data.length - 1].year;
     const maxValue = Math.max(0, ...data.map(d => d.balance));
 
     function pointCoordinates(point){
 
       return {
-        x: padding +
-          ((width - padding * 2) * point.year / maxTime),
+        x: leftPad +
+          ((width - leftPad - rightPad) * point.year / maxTime),
         y: maxValue > 0
-          ? height - padding -
-            ((point.balance / maxValue) * (height - padding * 2))
-          : height - padding
+          ? height - bottomPad -
+            ((point.balance / maxValue) * (height - topPad - bottomPad))
+          : height - bottomPad
       };
 
     }
@@ -1067,8 +1072,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
     });
 
-    ctx.lineTo(width - padding, height - padding);
-    ctx.lineTo(padding, height - padding);
+    ctx.lineTo(width - rightPad, height - bottomPad);
+    ctx.lineTo(leftPad, height - bottomPad);
     ctx.closePath();
     ctx.fillStyle = 'rgba(232,160,48,0.12)';
     ctx.fill();
@@ -1096,6 +1101,50 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 
     ctx.stroke();
+
+    /* AXIS LABELS */
+
+    ctx.font = '11px Plus Jakarta Sans, sans-serif';
+    ctx.fillStyle = 'rgba(238,242,248,0.62)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    ctx.lineWidth = 1;
+
+    function compactDollars(value){
+      if(value >= 1000000) return '$' + (value / 1000000).toFixed(value % 1000000 === 0 ? 0 : 1) + 'M';
+      if(value >= 1000) return '$' + Math.round(value / 1000) + 'k';
+      return '$' + Math.round(value);
+    }
+
+    // Dollar labels + gridlines (bottom, middle, top)
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    [0, 0.5, 1].forEach(fraction => {
+      const y = height - bottomPad -
+        fraction * (height - topPad - bottomPad);
+      ctx.beginPath();
+      ctx.moveTo(leftPad, y);
+      ctx.lineTo(width - rightPad, y);
+      ctx.stroke();
+      ctx.fillText(compactDollars(maxValue * fraction), leftPad - 8, y);
+    });
+
+    // Year labels (start, middle, end)
+    ctx.textBaseline = 'top';
+    const yearTicks = maxTime > 1
+      ? [0, maxTime / 2, maxTime]
+      : [0, maxTime];
+    yearTicks.forEach((year, index) => {
+      const x = leftPad +
+        (width - leftPad - rightPad) * year / maxTime;
+      ctx.textAlign =
+        index === 0 ? 'left' :
+        index === yearTicks.length - 1 ? 'right' : 'center';
+      ctx.fillText(
+        'Year ' + formatYear(Math.round(year * 10) / 10),
+        x,
+        height - bottomPad + 10
+      );
+    });
 
   }
 

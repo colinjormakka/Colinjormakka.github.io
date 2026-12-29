@@ -56,28 +56,28 @@
     /* Results */
     .result-hero { background: var(--navy); border-radius: 12px; padding: 28px; margin-bottom: 18px; }
     .result-hero-label { font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,0.45); text-transform: uppercase; margin-bottom: 6px; }
-    .result-hero-amount { font-family: 'Fraunces', serif; font-size: clamp(32px, 4vw, 48px); font-weight: 900; color: var(--amber); letter-spacing: -1.5px; line-height: 1; }
+    .result-hero-amount { font-family: 'Fraunces', serif; font-size: clamp(28px, 4vw, 48px); font-weight: 900; color: var(--amber); letter-spacing: -1.5px; line-height: 1.05; overflow-wrap: anywhere; }
     .result-hero-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 6px; }
     hr.hero-divider { border: none; border-top: 1px solid rgba(255,255,255,0.09); margin: 18px 0; }
     .result-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; }
     .result-row + .result-row { border-top: 1px solid rgba(255,255,255,0.07); }
     .result-row span:first-child { font-size: 13px; color: rgba(255,255,255,0.5); }
-    .result-row span:last-child { font-size: 13px; font-weight: 700; color: var(--white); }
+    .result-row span:last-child { font-size: 13px; font-weight: 700; color: var(--white); text-align: right; overflow-wrap: anywhere; margin-left: 12px; }
     .result-row span.accent { color: var(--amber); }
 
     .result-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
     .result-card { background: var(--white); border-radius: 12px; border: 1px solid var(--cream-dark); padding: 18px; }
     .result-card-label { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
-    .result-card-value { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.5px; }
+    .result-card-value { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.5px; overflow-wrap: anywhere; }
     .result-card-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
     /* Chart */
     .chart-panel { background: var(--white); border-radius: 12px; border: 1px solid var(--cream-dark); padding: 24px; margin-bottom: 18px; }
     .chart-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 18px; }
-    .bar-chart { display: flex; align-items: flex-end; gap: 3px; height: 120px; }
-    .bar-col { display: flex; flex-direction: column; align-items: center; flex: 1; }
-    .bar-outer { width: 100%; border-radius: 3px 3px 0 0; transition: height 0.4s ease; }
-    .bar-label { font-size: 7px; color: var(--muted); margin-top: 4px; transform: rotate(-45deg); white-space: nowrap; }
+    .bar-chart { display: flex; align-items: stretch; gap: 3px; height: 140px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: 1; min-width: 0; height: 100%; }
+    .bar-outer { width: 100%; min-height: 3px; flex: none; border-radius: 3px 3px 0 0; transition: height 0.4s ease; }
+    .bar-label { font-size: 9px; color: rgba(238,242,248,0.75); margin-top: 6px; white-space: nowrap; }
 
     /* Table */
     .table-panel { background: var(--white); border-radius: 12px; border: 1px solid var(--cream-dark); padding: 24px; margin-bottom: 18px; }
@@ -109,7 +109,8 @@
     .derived-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 8px; }
     .derived-row strong { color: var(--navy); }
     .over-notice { display: none; background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
-    .over-notice p { font-size: 12px; color: #c0392b; line-height: 1.6; }
+    .over-notice p { font-size: 12px; color: #ffb3ab; line-height: 1.6; }
+    .over-notice a { color: #ffd9ce; text-decoration: underline; }
     .over-notice.show { display: block; }
   </style>
   <link rel="stylesheet" href="../theme.css" />
@@ -198,7 +199,7 @@
 
       <div class="over-notice" id="inputNotice" role="alert" aria-live="polite"><p id="inputNoticeText"></p></div>
       <div class="over-notice" id="overNotice" role="alert" aria-live="polite">
-        <p>⚠️ Your contributions appear to exceed your available room. The CRA charges <strong>1% per month</strong> on excess amounts. Double-check your figures or <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html" target="_blank" rel="noopener noreferrer" style="color:#c0392b;text-decoration:underline;">verify your room on CRA My Account</a>.</p>
+        <p>⚠️ Your contributions appear to exceed your available room. The CRA charges <strong>1% per month</strong> on excess amounts. Double-check your figures or <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html" target="_blank" rel="noopener noreferrer" >verify your room on CRA My Account</a>.</p>
       </div>
     </div>
 
@@ -246,7 +247,7 @@
       </div>
       <div class="result-row">
         <span>2027 new room</span>
-        <span class="accent">$7,500</span>
+        <span class="accent" id="newRoom2027">$7,500</span>
       </div>
       <div class="result-row">
         <span>Added January 1, 2028 (2027 withdrawals)</span>
@@ -330,7 +331,9 @@
   function syncRange(id) {
     const input = document.getElementById(id);
     const range = document.getElementById(id + 'Range');
-    if (range) range.value = input.value;
+    if (!range) return;
+    const v = parseFloat(input.value);
+    range.value = Number.isNaN(v) ? range.min : Math.min(parseFloat(range.max), Math.max(parseFloat(range.min), v));
   }
 
   basisMode.addEventListener('change', () => {
@@ -362,17 +365,25 @@
 
   function calculate() {
     const residency = basisMode.value === 'residency';
-    let year = parseInt(basisYear.value) || (residency ? 2024 : 1991);
+    const yearEntered = basisYear.value.trim() !== '' && !Number.isNaN(parseInt(basisYear.value));
+    const birthEntered = !residency || (residencyBirthYear.value.trim() !== '' && !Number.isNaN(parseInt(residencyBirthYear.value)));
+    const yearValid = yearEntered && birthEntered;
+    let year = yearEntered ? parseInt(basisYear.value) : (residency ? 2024 : 1991);
     year = Math.min(2027, Math.max(1923, year));
     const birthYear = residency
-      ? Math.min(2027, Math.max(1923, parseInt(residencyBirthYear.value) || 1991))
+      ? Math.min(2027, Math.max(1923, birthEntered ? parseInt(residencyBirthYear.value) : 1991))
       : year;
-    const eligibleYear = residency
-      ? Math.max(2009, year, birthYear + 18)
-      : Math.max(2009, year + 18);
-    document.getElementById('derivedValue').textContent = residency
-      ? Math.max(0, CURRENT_YEAR - eligibleYear + 1)
-      : year + 18;
+    // A cleared year is invalid: show no room rather than silently assuming a default year.
+    const eligibleYear = !yearValid
+      ? CURRENT_YEAR + 1
+      : residency
+        ? Math.max(2009, year, birthYear + 18)
+        : Math.max(2009, year + 18);
+    document.getElementById('derivedValue').textContent = !yearValid
+      ? '—'
+      : residency
+        ? Math.max(0, CURRENT_YEAR - eligibleYear + 1)
+        : year + 18;
 
     const rawContributed = parseFloat(document.getElementById('totalContributed').value) || 0;
     const rawWithdrawnBefore = parseFloat(document.getElementById('withdrawnBefore').value) || 0;
@@ -382,6 +393,14 @@
     const withdrawnCurrent = Math.max(0, rawWithdrawnCurrent);
 
     const inputWarnings = [];
+    if (!yearEntered) {
+      inputWarnings.push(residency
+        ? 'Please enter the year you became a resident of Canada.'
+        : 'Please enter your year of birth.');
+    }
+    if (residency && !birthEntered) {
+      inputWarnings.push('Please enter your year of birth.');
+    }
     if (rawContributed < 0 || rawWithdrawnBefore < 0 || rawWithdrawnCurrent < 0) {
       inputWarnings.push('Amounts cannot be negative — negative values are treated as $0.');
     }
@@ -418,22 +437,26 @@
     document.getElementById('overNotice').classList.toggle('show', isOver);
     const yearsEligible = Math.max(0, CURRENT_YEAR - eligibleYear + 1);
 
-    document.getElementById('availableRoom').textContent = isOver
-      ? '-' + fmt(Math.abs(availableRoom))
-      : fmt(Math.max(0, availableRoom));
+    document.getElementById('availableRoom').textContent = !yearValid
+      ? '—'
+      : isOver
+        ? '-' + fmt(Math.abs(availableRoom))
+        : fmt(Math.max(0, availableRoom));
+    document.getElementById('newRoom2027').textContent = eligibleYear <= CURRENT_YEAR ? fmt(LIMITS[CURRENT_YEAR]) : '$0';
     document.getElementById('availableRoom').style.color = isOver ? '#e74c3c' : '#E8A030';
     document.getElementById('totalRoom').textContent = fmt(totalRoom);
     document.getElementById('usedRoom').textContent = fmt(totalContributed);
     document.getElementById('withdrawalAdded').textContent = fmt(withdrawnBefore);
     document.getElementById('withdrawalNextYear').textContent = fmt(withdrawnCurrent);
 
-    document.getElementById('eligibleSince').textContent = eligibleYear > CURRENT_YEAR ? eligibleYear : (eligibleYear === 2009 ? '2009 or earlier' : eligibleYear);
+    document.getElementById('eligibleSince').textContent = !yearValid ? '—' : eligibleYear > CURRENT_YEAR ? eligibleYear : (eligibleYear === 2009 ? '2009 or earlier' : eligibleYear);
     document.getElementById('yearsEligible').textContent = yearsEligible + ' year' + (yearsEligible !== 1 ? 's' : '') + ' of room';
     document.getElementById('cumulativeRoom').textContent = fmt(totalRoom);
     document.getElementById('contributedCard').textContent = fmt(totalContributed);
-    document.getElementById('contributedPct').textContent = totalRoom > 0
-      ? ((totalContributed / totalRoom) * 100).toFixed(0) + '% of lifetime room'
-      : '0% of lifetime room';
+    const contributedPct = totalRoom > 0 ? (totalContributed / totalRoom) * 100 : null;
+    document.getElementById('contributedPct').textContent = contributedPct === null
+      ? '— of lifetime room'
+      : (contributedPct > 999 ? '999%+' : contributedPct.toFixed(0) + '%') + ' of lifetime room';
 
     buildBarChart(myYearData);
     buildTable(myYearData, eligibleYear);
@@ -451,13 +474,13 @@
     allYears.forEach(([year, limit]) => {
       const y = parseInt(year);
       const isEligible = eligibleYears.has(y);
-      const heightPct = (limit / 10000) * 100;
+      const heightPx = Math.max(3, Math.round((limit / 10000) * 104));
       const col = document.createElement('div');
       col.className = 'bar-col';
       col.innerHTML = `
         <div class="bar-outer" style="
-          height: ${heightPct}%;
-          background: ${y === CURRENT_YEAR ? '#E8A030' : isEligible ? '#0D1F3C' : '#D5D0C8'};
+          height: ${heightPx}px;
+          background: ${y === CURRENT_YEAR ? '#F5B84C' : isEligible ? 'rgba(232,160,48,0.75)' : 'rgba(255,255,255,0.18)'};
           width: 100%;
         "></div>
         <div class="bar-label">'${String(y).slice(2)}</div>

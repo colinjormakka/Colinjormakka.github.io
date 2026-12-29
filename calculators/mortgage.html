@@ -42,6 +42,7 @@
 
     .field { margin-bottom: 18px; }
     .field label, .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 7px; letter-spacing: 0.2px; }
+    .field .field-label { color: #f4f7fc; }
     .field .hint { font-size: 11px; color: var(--muted); font-weight: 400; margin-left: 6px; }
 
     .input-wrap { position: relative; }
@@ -93,7 +94,8 @@
     /* CHART */
     .chart-panel { background: var(--white); border-radius: var(--radius); border: 1px solid var(--cream-dark); padding: 24px; }
     .chart-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
-    .chart-wrap { display: flex; align-items: center; gap: 28px; }
+    .chart-wrap { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+    @media (max-width: 560px) { .chart-wrap { flex-direction: column; align-items: flex-start; gap: 16px; } }
     #pieChart { flex-shrink: 0; }
     .chart-legend { display: flex; flex-direction: column; gap: 12px; }
     .legend-item { display: flex; align-items: center; gap: 10px; }
@@ -112,7 +114,7 @@
     .amort-table th { text-align: left; padding: 8px 10px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--cream-dark); }
     .amort-table td { padding: 9px 10px; border-bottom: 1px solid var(--cream-dark); color: var(--text); }
     .amort-table tr:last-child td { border-bottom: none; }
-    .amort-table tr:hover td { background: var(--cream); }
+    .amort-table tr:hover td { background: rgba(255,255,255,0.06); }
     .amort-table .term-row td { background: var(--amber-dim); font-weight: 700; }
 
     /* DISCLAIMER */
@@ -297,7 +299,7 @@
         <span class="result-row-value" id="paymentsPerYear">12</span>
       </div>
       <div class="result-row">
-        <span class="result-row-label">Annual payment total</span>
+        <span class="result-row-label">Initial annual payment total</span>
         <span class="result-row-value" id="annualTotal">$31,404</span>
       </div>
       <div class="result-row">
@@ -349,7 +351,7 @@
         <canvas id="pieChart" width="140" height="140" role="img" aria-label="Chart showing principal versus total interest"></canvas>
         <div class="chart-legend">
           <div class="legend-item">
-            <div class="legend-dot" style="background:var(--navy);"></div>
+            <div class="legend-dot" style="background:#7fb3e8;"></div>
             <div class="legend-info">
               <span class="legend-label">Principal</span>
               <span class="legend-val" id="legendPrincipal">$500,000</span>
@@ -419,8 +421,12 @@
 
   // Purchase price / down payment sync: % is of purchase price.
   document.getElementById('purchasePrice').addEventListener('input', function() {
-    const pct = val('downPercent');
-    document.getElementById('downPayment').value = Math.round(val('purchasePrice') * pct / 100);
+    // Clearing the price should not wipe the down payment; it is only
+    // reduced if it ends up larger than a (non-empty) purchase price.
+    if (this.value !== '' && val('purchasePrice') > 0) {
+      const pct = val('downPercent');
+      document.getElementById('downPayment').value = Math.round(val('purchasePrice') * pct / 100);
+    }
     calculate();
   });
   document.getElementById('downPayment').addEventListener('input', function() {
@@ -540,7 +546,7 @@
     return { totalInterest, totalPaid, payments, balanceAtTerm, interestInTerm, yearlyData };
   }
 
-  function calculate() {
+  function calculate(commit) {
     const notices = [];
     const el = (id) => document.getElementById(id);
     const clampField = (id, min, max, label) => {
@@ -556,30 +562,40 @@
     const { perYear, label } = getFreqConfig(freqKey);
 
     const price = clampField('purchasePrice', 0, 100000000, 'Purchase price');
-    let down = clampField('downPayment', 0, price, 'Down payment');
+    // With no price entered, keep the down payment as typed.
+    let down = price > 0 ? clampField('downPayment', 0, price, 'Down payment') : val('downPayment');
     // Keep $ and % consistent after clamping.
-    const pct = price > 0 ? down / price * 100 : 0;
-    if (Math.abs((parseFloat(el('downPercent').value) || 0) - pct) > 0.05) el('downPercent').value = pct.toFixed(1);
+    if (price > 0) {
+      const pct = down / price * 100;
+      if (Math.abs((parseFloat(el('downPercent').value) || 0) - pct) > 0.05) el('downPercent').value = pct.toFixed(1);
+    }
     const mortgage = Math.max(0, price - down);
     el('mortgageAmount').value = Math.round(mortgage);
 
     const annualRate = clampField('interestRate', 0, 25, 'Interest rate (%)') / 100;
 
     // Amortization: normalize years/months, total 1–35 years.
+    // While typing (commit=false) an empty field stays empty; the
+    // clamped value is used for the math and only written back on
+    // blur/change (commit=true).
     let amortMonths = (parseInt(el('amortYears').value) || 0) * 12 + (parseInt(el('amortMonths').value) || 0);
     const amortClamped = Math.min(420, Math.max(12, amortMonths));
-    if (amortClamped !== amortMonths) notices.push('Amortization was adjusted to between 1 and 35 years.');
+    if (commit && amortClamped !== amortMonths) notices.push('Amortization was adjusted to between 1 and 35 years.');
     amortMonths = amortClamped;
-    el('amortYears').value = Math.floor(amortMonths / 12);
-    el('amortMonths').value = amortMonths % 12;
+    if (commit) {
+      el('amortYears').value = Math.floor(amortMonths / 12);
+      el('amortMonths').value = amortMonths % 12;
+    }
 
     // Term: normalize, 0 up to the amortization.
     let termMonths = (parseInt(el('termYears').value) || 0) * 12 + (parseInt(el('termMonths').value) || 0);
     const termClamped = Math.min(amortMonths, Math.max(0, termMonths));
-    if (termClamped !== termMonths) notices.push('Mortgage term was adjusted so it does not exceed the amortization.');
+    if (commit && termClamped !== termMonths) notices.push('Mortgage term was adjusted so it does not exceed the amortization.');
     termMonths = termClamped;
-    el('termYears').value = Math.floor(termMonths / 12);
-    el('termMonths').value = termMonths % 12;
+    if (commit) {
+      el('termYears').value = Math.floor(termMonths / 12);
+      el('termMonths').value = termMonths % 12;
+    }
 
     const anniversary = clampField('anniversaryPayment', 0, 100000000, 'Anniversary lump sum');
     let doubleUps = parseInt(el('doubleUpCount').value) || 0;
@@ -655,7 +671,7 @@
       ? ((result.totalInterest / principal) * 100).toFixed(0) + '% of mortgage' : '—';
     document.getElementById('effectiveRate').textContent = (ear * 100).toFixed(3) + '%';
     document.getElementById('compoundingLabel').textContent = rateType === 'Variable' ? 'monthly compounding' : 'semi-annual compounding';
-    document.getElementById('payoffDate').textContent = payoffStr;
+    document.getElementById('payoffDate').textContent = principal > 0 && result.payments > 0 ? payoffStr : '—';
     document.getElementById('amortSummary').textContent =
       (hasPrepay ? 'with prepayments · ' : '') + amortYears + 'yr' + (amortRem > 0 ? ' ' + amortRem + 'mo' : '') + ' amortization';
     document.getElementById('legendPrincipal').textContent = fmt(principal);
@@ -679,7 +695,7 @@
     ctx.moveTo(cx, cy);
     ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * pctPrincipal);
     ctx.closePath();
-    ctx.fillStyle = '#0D1F3C';
+    ctx.fillStyle = '#7fb3e8';
     ctx.fill();
 
     // Interest arc
@@ -693,15 +709,15 @@
     // Center hole
     ctx.beginPath();
     ctx.arc(cx, cy, 38, 0, 2 * Math.PI);
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#101f33';
     ctx.fill();
 
     // Center text
-    ctx.fillStyle = '#0D1F3C';
+    ctx.fillStyle = '#f4f7fc';
     ctx.font = '700 11px Plus Jakarta Sans, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText((pctPrincipal * 100).toFixed(0) + '%', cx, cy - 3);
-    ctx.fillStyle = '#8892A4';
+    ctx.fillStyle = 'rgba(238,242,248,0.62)';
     ctx.font = '500 9px Plus Jakarta Sans, sans-serif';
     ctx.fillText('principal', cx, cy + 10);
   }
@@ -721,11 +737,15 @@
 
   // Listen for input changes
   document.querySelectorAll('input[type="number"], select').forEach(el => {
-    el.addEventListener('input', calculate);
+    el.addEventListener('input', () => calculate(false));
+  });
+  ['amortYears', 'amortMonths', 'termYears', 'termMonths'].forEach(id => {
+    document.getElementById(id).addEventListener('change', () => calculate(true));
+    document.getElementById(id).addEventListener('blur', () => calculate(true));
   });
 
   // Init
-  calculate();
+  calculate(true);
 </script>
 </body>
 </html>
